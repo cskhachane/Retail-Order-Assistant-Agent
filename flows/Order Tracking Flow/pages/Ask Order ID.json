@@ -1,0 +1,75 @@
+{
+  "name": "5d446420-847e-4136-bc46-9f69c444bbc4",
+  "displayName": "Ask Order ID",
+  "form": {
+    "parameters": [ {
+      "displayName": "order_id",
+      "required": true,
+      "entityType": "@order_id",
+      "fillBehavior": {
+        "initialPromptFulfillment": {
+        
+        },
+        "repromptEventHandlers": [ {
+          "event": "sys.no-match-1",
+          "triggerFulfillment": {
+            "messages": [ {
+              "text": {
+                "text": [ "Please enter a valid order ID." ]
+              },
+              "languageCode": "en"
+            } ]
+          },
+          "name": "e5f9626d-6ab3-4ec9-8f28-73608469300a"
+        }, {
+          "event": "sys.no-match-2",
+          "triggerFulfillment": {
+            "messages": [ {
+              "text": {
+                "text": [ "I still need a valid order ID. (Example: ORD1001)" ]
+              },
+              "languageCode": "en"
+            } ]
+          },
+          "name": "b38ed0ba-329f-470a-8beb-4ea4fd93a4e6"
+        }, {
+          "targetPage": "End Session",
+          "event": "sys.no-match-3",
+          "triggerFulfillment": {
+            "messages": [ {
+              "text": {
+                "text": [ "I am unable to get the order ID. Let me connect you to an agent." ]
+              },
+              "languageCode": "en"
+            } ],
+            "webhook": "handoff_to_agent",
+            "tag": "handoff"
+          },
+          "name": "6c4cb0de-6d6a-4819-9891-57194b9764c4"
+        } ]
+      },
+      "description": "order id"
+    } ]
+  },
+  "entryFulfillment": {
+    "messages": [ {
+      "text": {
+        "text": [ "Please share your order ID (for example: ORD1001)" ]
+      },
+      "languageCode": "en"
+    } ]
+  },
+  "transitionRoutes": [ {
+    "condition": "$session.params.order_id != null",
+    "triggerFulfillment": {
+      "messages": [ {
+        "text": {
+          "text": [ "order_id: $session.params.order_id" ]
+        },
+        "languageCode": "en"
+      } ]
+    },
+    "targetPage": "Fetch Order Status",
+    "name": "98d1d19e-b589-4b5f-928c-16673aa4190f"
+  } ]
+}

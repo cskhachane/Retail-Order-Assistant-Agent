@@ -1,0 +1,51 @@
+{
+  "trainingPhrases": [ {
+    "parts": [ {
+      "text": "ord2001",
+      "parameterId": "order_id"
+    } ],
+    "repeatCount": 1,
+    "languageCode": "en"
+  }, {
+    "parts": [ {
+      "text": "2",
+      "parameterId": "order_id"
+    } ],
+    "repeatCount": 1,
+    "languageCode": "en"
+  }, {
+    "parts": [ {
+      "text": "Order ID is "
+    }, {
+      "text": "45678",
+      "parameterId": "order_id"
+    } ],
+    "repeatCount": 1,
+    "languageCode": "en"
+  }, {
+    "parts": [ {
+      "text": "It's "
+    }, {
+      "text": "12345",
+      "parameterId": "order_id"
+    } ],
+    "repeatCount": 1,
+    "languageCode": "en"
+  }, {
+    "parts": [ {
+      "text": "My order is "
+    }, {
+      "text": "ORD1005",
+      "parameterId": "order_id"
+    } ],
+    "repeatCount": 1,
+    "languageCode": "en"
+  }, {
+    "parts": [ {
+      "text": "ORD1002",
+      "parameterId": "order_id"
+    } ],
+    "repeatCount": 1,
+    "languageCode": "en"
+  } ]
+}

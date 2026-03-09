@@ -1,0 +1,44 @@
+{
+  "name": "23f33768-a9ba-4323-82ca-fa884ef31b15",
+  "displayName": "Redirect Page",
+  "form": {
+  
+  },
+  "entryFulfillment": {
+    "messages": [ {
+      "text": {
+        "text": [ "Do you want to check status for any other orders?" ]
+      },
+      "languageCode": "en"
+    } ]
+  },
+  "transitionRoutes": [ {
+    "intent": "confirm.yes",
+    "triggerFulfillment": {
+      "setParameterActions": [ {
+        "parameter": "order_id",
+        "value": null
+      }, {
+        "parameter": "status",
+        "value": null
+      }, {
+        "parameter": "return_reason",
+        "value": null
+      } ]
+    },
+    "targetFlow": "Order Tracking Flow",
+    "name": "0db225ac-0a37-422c-a144-3b67801d9ce2"
+  }, {
+    "intent": "confirm.no",
+    "triggerFulfillment": {
+      "messages": [ {
+        "text": {
+          "text": [ "Alright 😊 Let me know if you need anything else." ]
+        },
+        "languageCode": "en"
+      } ]
+    },
+    "targetPage": "End Session",
+    "name": "b78b2cbd-2293-4e2c-820b-2bb099f83dce"
+  } ]
+}

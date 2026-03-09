@@ -1,0 +1,12 @@
+{
+  "name": "6b244ff1-0ad2-444c-a684-44fb64c268b5",
+  "displayName": "get_refund_status",
+  "genericWebService": {
+    "uri": "https://get-refund-status-504822835633.us-central1.run.app",
+    "webhookType": "STANDARD",
+    "serviceAgentAuth": "ID_TOKEN"
+  },
+  "timeout": {
+    "seconds": 5
+  }
+}

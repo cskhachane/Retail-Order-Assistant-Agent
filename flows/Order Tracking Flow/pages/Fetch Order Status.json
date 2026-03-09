@@ -1,0 +1,111 @@
+{
+  "name": "cea6a477-877b-4f85-ba0a-1a2d29ac0f09",
+  "displayName": "Fetch Order Status",
+  "form": {
+    "parameters": [ {
+      "displayName": "order_id",
+      "required": true,
+      "entityType": "@order_id",
+      "fillBehavior": {
+        "initialPromptFulfillment": {
+        
+        }
+      }
+    } ]
+  },
+  "entryFulfillment": {
+    "webhook": "get_order_status",
+    "tag": "orderstatus",
+    "setParameterActions": [ {
+      "parameter": "order_id",
+      "value": "$session.params.order_id"
+    } ],
+    "returnPartialResponses": true
+  },
+  "transitionRoutes": [ {
+    "condition": "$session.params.status = \"CANCELLED\" OR $session.params.status = \"DELIVERED\"",
+    "triggerFulfillment": {
+      "messages": [ {
+        "text": {
+          "text": [ "STATUS : $session.params.status\r\nETA : $session.params.eta" ]
+        },
+        "languageCode": "en"
+      } ]
+    },
+    "targetPage": "Redirect Page",
+    "name": "ea964fa9-bf1a-4dcb-81f9-ab0be768eadd"
+  }, {
+    "condition": "$session.params.status = \"PROCESSING_RETURN_AND_REFUND\" OR $session.params.status = \"PROCESSING\" OR $session.params.status = \"CREATED\" OR $session.params.status = \"SHIPPED\"",
+    "triggerFulfillment": {
+      "messages": [ {
+        "text": {
+          "text": [ "STATUS : $session.params.status\nETA : $session.params.eta" ]
+        },
+        "languageCode": "en"
+      } ]
+    },
+    "targetPage": "Redirect Page",
+    "name": "cdd1cfb4-353e-435b-88c9-1dfced50c4f5"
+  }, {
+    "condition": "$session.params.status = \"NOT_FOUND\"",
+    "triggerFulfillment": {
+      "messages": [ {
+        "text": {
+          "text": [ "Please verify and enter your order id again or talk to the agent." ]
+        },
+        "languageCode": "en"
+      } ]
+    },
+    "targetPage": "Order Not Found Page",
+    "name": "6e721f3b-8dd7-4638-8892-53455bb3a8ca"
+  }, {
+    "condition": "$session.params.status != \"NOT_FOUND\"",
+    "triggerFulfillment": {
+      "messages": [ {
+        "text": {
+          "text": [ "STATUS : $session.params.status\nETA : $session.params.eta" ]
+        },
+        "languageCode": "en"
+      } ]
+    },
+    "targetPage": "Decision Page",
+    "name": "47d4e623-fd1b-41e0-9e05-5d59cdc1d971"
+  } ],
+  "eventHandlers": [ {
+    "targetPage": "Retry Fetch Order Status Page",
+    "event": "webhook.error",
+    "triggerFulfillment": {
+      "messages": [ {
+        "text": {
+          "text": [ "Something went wrong. Retrying your request." ]
+        },
+        "languageCode": "en"
+      } ]
+    },
+    "name": "73192f80-4a48-483a-ac44-6c83706a230e"
+  }, {
+    "targetPage": "Retry Fetch Order Status Page",
+    "event": "webhook.error.timeout",
+    "triggerFulfillment": {
+      "messages": [ {
+        "text": {
+          "text": [ "It’s taking a bit longer than usual. Let me try again." ]
+        },
+        "languageCode": "en"
+      } ]
+    },
+    "name": "0f4f0798-d084-48e8-b4e5-c5e6b6fa1312"
+  }, {
+    "targetPage": "Retry Fetch Order Status Page",
+    "event": "webhook.error.unavailable",
+    "triggerFulfillment": {
+      "messages": [ {
+        "text": {
+          "text": [ "Our systems are temporarily unavailable. Retrying now." ]
+        },
+        "languageCode": "en"
+      } ]
+    },
+    "name": "2dbc6d12-b550-460d-8671-1f3bb034233d"
+  } ]
+}

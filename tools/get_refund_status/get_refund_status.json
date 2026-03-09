@@ -1,0 +1,8 @@
+{
+  "name": "035fb41d-090e-432c-ac83-5f10fa2deeb9",
+  "displayName": "get_refund_status",
+  "openApiSpec": {
+    "ignoreUnknownFields": true
+  },
+  "toolType": "CUSTOMIZED_TOOL"
+}

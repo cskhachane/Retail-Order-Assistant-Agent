@@ -1,0 +1,15 @@
+{
+  "entities": [ {
+    "value": "Damaged",
+    "synonyms": [ "broken", "cracked", "Damaged", "not working" ],
+    "languageCode": "en"
+  }, {
+    "value": "Wrong item",
+    "synonyms": [ "wrong product", "incorrect item", "different item", "wrong item" ],
+    "languageCode": "en"
+  }, {
+    "value": "Not needed",
+    "synonyms": [ "Not needed", "don’t need", "changed my mind", "no longer needed" ],
+    "languageCode": "en"
+  } ]
+}

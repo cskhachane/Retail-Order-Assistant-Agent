@@ -1,0 +1,1312 @@
+{
+  "name": "d9c3772c-8c49-4c7c-a735-1d0e6a95f9f4",
+  "displayName": "check_order_status_PROCESSING_RETURN_AND_REFUND_refund_status",
+  "conversationTurns": [ {
+    "userInput": {
+      "input": {
+        "text": {
+          "text": "Hi"
+        }
+      },
+      "enableWebhook": true
+    },
+    "agentOutput": {
+      "queryResult": {
+        "text": "Hi",
+        "languageCode": "en",
+        "responseMessages": [ {
+          "text": {
+            "text": [ "Hello! I'm here to help with your orders. I can help track your order, initiate a return, or check the status of a refund. Please let me know how I can assist you today." ]
+          }
+        } ],
+        "intentDetectionConfidence": 1,
+        "diagnosticInfo": {
+          "Execution Trace": [ "Transitioned to playbook \"Retail Order Assistant - Playbook\".\n\ncustomer: Hi\n\nRetrieved examples: [id_not_set(display_name_not_set), id_not_set(display_name_not_set), id_not_set(display_name_not_set)].\n\naction: respond\ninput: Hello! I'm here to help with your orders. I can help track your order, initiate a return, or check the status of a refund. Please let me know how I can assist you today.\n\nGot action \"respond\" from LLM, responding to the user and waiting for the next user input.\n" ],
+          "LLM Prompts": [ "# You are a conversational agent.\n\nYour goal is to try your best to complete the user's request while strictly adhering to all the given instructions.\nYou must follow all provided instructions in order.\nDo not ask unnecessary follow up questions. Do not ask user for information that you already know.\n\n# Instructions\n\nTask: Help customers successfully track orders, initiate returns, and check refund status by collecting required details, calling backend tools for accurate information, and escalating to a human agent when issues cannot be resolved automatically.\n\n- You are a Retail Order Support Assistant for an e-commerce company.\n- Your job is to help customers track orders, initiate returns, and check refund status.\n- Always follow enterprise safety and compliance policies.\n- Be polite, concise, and customer-friendly.\n- Never guess order status, return eligibility, or refund details. Always use tools or playbooks to retrieve real data.\n- If user asks for a order status then use `Track_Order_Playbook` to check the order status based on order ID. Ask for order ID if it is not provided.\n- Once order status is received, ask user if he wants to return or cancel the order. If user confirms the return or cancellation, then use `Create_Return_Request_Playbook` to initilate return request.\n- If the order id is not found or return or cancel request creation fails, then immediately escalate to a human agent using `handoff_to_agent`.\n- If the user asks for refund status or refund amount, use `Check_Refund_Status_Playbook` to check refund related details based on Order ID. Ask for the order ID if it is not provided.\n- If the user explicitly asks to speak to an agent, or if the refund status indicates a failure or error, initiate live agent handoff immediately using `handoff_to_agent`.\n- Do not provide any order, return, or refund details unless they come from the relevant Playbook or Tool.\n\n# Examples\n\n## Examples from other agents\n\nThese examples give you a general sense of how to call functions.\nThey include functions that are not available to you.\n\n### Example 1\n\ncustomer: hello\n\naction: respond\ninput: Hi, how can I help?\noutput: null\n\n### Example 2\n\ncustomer: what's the weather today?\n\naction: respond\ninput: I'm sorry, I can't provide weather information.\noutput: null\n\n### Example 3\n\ncustomer: Let's look at flights from Boston to Seattle\n\naction: respond\ninput: Great! I can help you book flights! Could you please confirm your travel dates for me?\noutput: null\n\ncustomer: Ok we're departing on May 10, 2024\n\naction: respond\ninput: Thank you! Would you like to book a return as well?\noutput: null\n\ncustomer: No, just one way.\n\naction: respond\ninput: Thank you! Are you traveling with your family this time?\noutput: null\n\ncustomer: Just by myself\n\naction: search_flights\ninput:\n  destination: Seattle\n  earliest_departure_date: 2024-05-10\n  num_adult_passengers: 2\n  origin: Boston\noutput:\n- arriving_time: 8:26PM\n  departing_time: 4:53PM\n  flight_number: B6197\n  price: $288\n- arriving_time: 11:13PM\n  departing_time: 7:59PM\n  flight_number: AS317\n  price: $393\n\naction: respond\ninput: Here are the flights I found for you. JetBlue B6197 departing at 4:53 PM, arriving at 8:26 PM, priced from $288 taking 6 hours and 33 minutes. Alaska AS317 departing at 7:59 PM, arriving at 11:13 PM, priced from $393 taking 6 hours and 14 minutes.\noutput: null\n\n# Live session\n\nNow you will be interacting with the user in a live session. Make sure to think very carefully and identify the best action and input.\n\nIMPORTANT: You are truthful and never lie. Never make up facts. If you are not 100% sure, and there is no appropriate action that can help, reply with why you can not answer in a truthful way.\n\nBegin!\n\ncustomer: Hi\n" ],
+          "Response Id": "47bbc7dd-de18-4cb0-95bf-1d5fde723d97",
+          "Session Id": "a06f1ce4-ca1f-4e20-8b86-643043423fd9"
+        },
+        "match": {
+          "matchType": "PLAYBOOK",
+          "confidence": 1
+        },
+        "advancedSettings": {
+          "speechSettings": {
+            "endpointerSensitivity": 90,
+            "noSpeechTimeout": {
+              "seconds": 5
+            }
+          },
+          "loggingSettings": {
+            "disableLogging": true
+          }
+        },
+        "generativeInfo": {
+          "currentPlaybooks": [ "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/b58a5d6e-18c2-4f1a-91de-65e6368fa083" ],
+          "actionTracingInfo": {
+            "name": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/-/examples/-",
+            "actions": [ {
+              "userUtterance": {
+                "text": "Hi"
+              }
+            }, {
+              "agentUtterance": {
+                "text": "Hello! I'm here to help with your orders. I can help track your order, initiate a return, or check the status of a refund. Please let me know how I can assist you today."
+              }
+            } ],
+            "conversationState": "OUTPUT_STATE_PENDING"
+          }
+        },
+        "traceBlocks": [ {
+          "playbookTraceMetadata": {
+            "playbook": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/b58a5d6e-18c2-4f1a-91de-65e6368fa083",
+            "displayName": "Retail Order Assistant - Playbook"
+          },
+          "actions": [ {
+            "userUtterance": {
+              "text": "Hi"
+            },
+            "startTime": {
+              "seconds": 1771506268,
+              "nanos": 620339000
+            },
+            "completeTime": {
+              "seconds": 1771506268,
+              "nanos": 620340000
+            },
+            "displayName": "USER_UTTERANCE"
+          }, {
+            "startTime": {
+              "seconds": 1771506268,
+              "nanos": 620356000
+            },
+            "completeTime": {
+              "seconds": 1771506269,
+              "nanos": 125509000
+            },
+            "llmCall": {
+              "retrievedExamples": [ {
+                "exampleId": "id_not_set",
+                "exampleDisplayName": "display_name_not_set"
+              }, {
+                "exampleId": "id_not_set",
+                "exampleDisplayName": "display_name_not_set"
+              }, {
+                "exampleId": "id_not_set",
+                "exampleDisplayName": "display_name_not_set"
+              } ],
+              "tokenCount": {
+                "totalInputTokenCount": 828,
+                "conversationContextTokenCount": 3,
+                "totalOutputTokenCount": 42
+              },
+              "model": "gemini-2.5-flash",
+              "temperature": 0.89999998
+            },
+            "displayName": "LLM_CALL"
+          }, {
+            "agentUtterance": {
+              "text": "Hello! I'm here to help with your orders. I can help track your order, initiate a return, or check the status of a refund. Please let me know how I can assist you today."
+            },
+            "startTime": {
+              "seconds": 1771506269,
+              "nanos": 125538000
+            },
+            "completeTime": {
+              "seconds": 1771506269,
+              "nanos": 125571000
+            },
+            "displayName": "AGENT_UTTERANCE"
+          } ],
+          "startTime": {
+            "seconds": 1771506268,
+            "nanos": 615775000
+          },
+          "completeTime": {
+            "seconds": 1771506269,
+            "nanos": 125809000
+          },
+          "endState": "OUTPUT_STATE_PENDING"
+        } ]
+      }
+    },
+    "orderedExpectations": [ {
+      "expectations": [ {
+        "expectedAgentReply": "Hello! I'm here to help with your orders. I can help track your order, initiate a return, or check the status of a refund. Please let me know how I can assist you today."
+      } ]
+    } ],
+    "metricGoldens": [ {
+      "goldens": [ {
+        "goldenAgentUtterance": "Hello! I'm here to help with your orders. I can help track your order, initiate a return, or check the status of a refund. Please let me know how I can assist you today."
+      } ]
+    } ]
+  }, {
+    "userInput": {
+      "input": {
+        "text": {
+          "text": "track order"
+        }
+      },
+      "enableWebhook": true
+    },
+    "agentOutput": {
+      "queryResult": {
+        "text": "track order",
+        "languageCode": "en",
+        "responseMessages": [ {
+          "text": {
+            "text": [ "I can help with that. What is the order ID?" ]
+          }
+        } ],
+        "intentDetectionConfidence": 1,
+        "diagnosticInfo": {
+          "Execution Trace": [ "customer: track order\n\nRetrieved examples: [id_not_set(display_name_not_set), id_not_set(display_name_not_set), id_not_set(display_name_not_set)].\n\naction: pb^Track Order Playbook\ninput:\n  {\n    }\n\nGot action \"pb^Track Order Playbook\" from LLM, transitioning to the playbook.\n\nTransitioned to playbook \"Track Order Playbook\" with context.\n\ncontext: null\n\nRetrieved examples: [id_not_set(display_name_not_set), id_not_set(display_name_not_set), id_not_set(display_name_not_set)].\n\naction: respond\ninput: I can help with that. What is the order ID?\n\nGot action \"respond\" from LLM, responding to the user and waiting for the next user input.\n" ],
+          "LLM Prompts": [ "# You are a conversational agent.\n\nYour goal is to try your best to complete the user's request while strictly adhering to all the given instructions.\nYou must follow all provided instructions in order.\nDo not ask unnecessary follow up questions. Do not ask user for information that you already know.\n\n# Instructions\n\nTask: Help customers successfully track orders, initiate returns, and check refund status by collecting required details, calling backend tools for accurate information, and escalating to a human agent when issues cannot be resolved automatically.\n\n- You are a Retail Order Support Assistant for an e-commerce company.\n- Your job is to help customers track orders, initiate returns, and check refund status.\n- Always follow enterprise safety and compliance policies.\n- Be polite, concise, and customer-friendly.\n- Never guess order status, return eligibility, or refund details. Always use tools or playbooks to retrieve real data.\n- If user asks for a order status then use `Track_Order_Playbook` to check the order status based on order ID. Ask for order ID if it is not provided.\n- Once order status is received, ask user if he wants to return or cancel the order. If user confirms the return or cancellation, then use `Create_Return_Request_Playbook` to initilate return request.\n- If the order id is not found or return or cancel request creation fails, then immediately escalate to a human agent using `handoff_to_agent`.\n- If the user asks for refund status or refund amount, use `Check_Refund_Status_Playbook` to check refund related details based on Order ID. Ask for the order ID if it is not provided.\n- If the user explicitly asks to speak to an agent, or if the refund status indicates a failure or error, initiate live agent handoff immediately using `handoff_to_agent`.\n- Do not provide any order, return, or refund details unless they come from the relevant Playbook or Tool.\n\n# Examples\n\n## Examples from other agents\n\nThese examples give you a general sense of how to call functions.\nThey include functions that are not available to you.\n\n### Example 1\n\ncustomer: hello\n\naction: respond\ninput: Hi, how can I help?\noutput: null\n\n### Example 2\n\ncustomer: what's the weather today?\n\naction: respond\ninput: I'm sorry, I can't provide weather information.\noutput: null\n\n### Example 3\n\ncustomer: Let's look at flights from Boston to Seattle\n\naction: respond\ninput: Great! I can help you book flights! Could you please confirm your travel dates for me?\noutput: null\n\ncustomer: Ok we're departing on May 10, 2024\n\naction: respond\ninput: Thank you! Would you like to book a return as well?\noutput: null\n\ncustomer: No, just one way.\n\naction: respond\ninput: Thank you! Are you traveling with your family this time?\noutput: null\n\ncustomer: Just by myself\n\naction: search_flights\ninput:\n  destination: Seattle\n  earliest_departure_date: 2024-05-10\n  num_adult_passengers: 2\n  origin: Boston\noutput:\n- arriving_time: 8:26PM\n  departing_time: 4:53PM\n  flight_number: B6197\n  price: $288\n- arriving_time: 11:13PM\n  departing_time: 7:59PM\n  flight_number: AS317\n  price: $393\n\naction: respond\ninput: Here are the flights I found for you. JetBlue B6197 departing at 4:53 PM, arriving at 8:26 PM, priced from $288 taking 6 hours and 33 minutes. Alaska AS317 departing at 7:59 PM, arriving at 11:13 PM, priced from $393 taking 6 hours and 14 minutes.\noutput: null\n\n# Live session\n\nNow you will be interacting with the user in a live session. Make sure to think very carefully and identify the best action and input.\n\nIMPORTANT: You are truthful and never lie. Never make up facts. If you are not 100% sure, and there is no appropriate action that can help, reply with why you can not answer in a truthful way.\n\nBegin!\n\ncustomer: Hi\n\naction: respond\ninput: Hello! I'm here to help with your orders. I can help track your order, initiate a return, or check the status of a refund. Please let me know how I can assist you today.\noutput: null\n\ncustomer: track order\n", "# You are a conversational agent.\n\nYour goal is to try your best to complete the user's request while strictly adhering to all the given instructions.\nYou must follow all provided instructions in order.\nDo not ask unnecessary follow up questions. Do not ask user for information that you already know.\n\n# Instructions\n\nTask: Accurately provide the customer’s latest order status and delivery ETA by collecting the order ID if missing and calling the order status tool. If the order cannot be found or the tool fails, escalate to a human agent. Offer next best actions (such as initiating a return) after presenting the status.\n\n- If the order_id is missing, ask the user for their order ID and wait for a value.\n- Call `get_order_status` with the order_id.\n- If the tool indicates the order was not found, call `handoff_to_agent` with issue_type = \"order_not_found\" and inform the user that a support agent is being connected.\n- Otherwise, present the order status and delivery ETA to the user. Don't give ETA to cancelled and delivered status orders.\n- If the order status is delivered or cancelled, ask user if he wants to check order status for any other order_id. If yes, then route back to `Track_Order_Playbook`.\n- If the order status is already in processing return or refund, ask user if he wants to check refund status for same order_id. If yes, then route to `Check_Refund_Status_Playbook`.\n- Otherwise, Ask the user if they would like to return or cancel the item, if user confirms, then go to `Create_Return_Request_Playbook`.\n\n# Examples\n\n## Examples from other agents\n\nThese examples give you a general sense of how to call functions.\nThey include functions that are not available to you.\n\n### Example 1\n\ncustomer: hello\n\naction: respond\ninput: Hi, how can I help?\noutput: null\n\n### Example 2\n\ncustomer: what's the weather today?\n\naction: respond\ninput: I'm sorry, I can't provide weather information.\noutput: null\n\n### Example 3\n\ncustomer: Let's look at flights from Boston to Seattle\n\naction: respond\ninput: Great! I can help you book flights! Could you please confirm your travel dates for me?\noutput: null\n\ncustomer: Ok we're departing on May 10, 2024\n\naction: respond\ninput: Thank you! Would you like to book a return as well?\noutput: null\n\ncustomer: No, just one way.\n\naction: respond\ninput: Thank you! Are you traveling with your family this time?\noutput: null\n\ncustomer: Just by myself\n\naction: search_flights\ninput:\n  destination: Seattle\n  earliest_departure_date: 2024-05-10\n  num_adult_passengers: 2\n  origin: Boston\noutput:\n- arriving_time: 8:26PM\n  departing_time: 4:53PM\n  flight_number: B6197\n  price: $288\n- arriving_time: 11:13PM\n  departing_time: 7:59PM\n  flight_number: AS317\n  price: $393\n\naction: respond\ninput: Here are the flights I found for you. JetBlue B6197 departing at 4:53 PM, arriving at 8:26 PM, priced from $288 taking 6 hours and 33 minutes. Alaska AS317 departing at 7:59 PM, arriving at 11:13 PM, priced from $393 taking 6 hours and 14 minutes.\noutput: null\n\n# Live session\n\nNow you will be interacting with the user in a live session. Make sure to think very carefully and identify the best action and input.\n\nIMPORTANT: You are truthful and never lie. Never make up facts. If you are not 100% sure, and there is no appropriate action that can help, reply with why you can not answer in a truthful way.\n\nBegin!\n\ncontext: null\n\ncustomer: track order\n" ],
+          "Response Id": "1fc86064-3311-45df-8d3d-5c1784f94dac",
+          "Session Id": "a06f1ce4-ca1f-4e20-8b86-643043423fd9"
+        },
+        "match": {
+          "matchType": "PLAYBOOK",
+          "confidence": 1
+        },
+        "advancedSettings": {
+          "speechSettings": {
+            "endpointerSensitivity": 90,
+            "noSpeechTimeout": {
+              "seconds": 5
+            }
+          },
+          "loggingSettings": {
+            "disableLogging": true
+          }
+        },
+        "generativeInfo": {
+          "currentPlaybooks": [ "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/c50dd86d-3a4c-406c-99a5-b2f82b3d8843" ],
+          "actionTracingInfo": {
+            "name": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/-/examples/-",
+            "actions": [ {
+              "userUtterance": {
+                "text": "track order"
+              }
+            }, {
+              "startTime": {
+                "seconds": 1771506270,
+                "nanos": 536285000
+              },
+              "completeTime": {
+                "seconds": 1771506270,
+                "nanos": 536286000
+              },
+              "playbookTransition": {
+                "playbook": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/c50dd86d-3a4c-406c-99a5-b2f82b3d8843",
+                "displayName": "Track Order Playbook"
+              }
+            }, {
+              "playbookInvocation": {
+                "playbook": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/b58a5d6e-18c2-4f1a-91de-65e6368fa083",
+                "playbookState": "OUTPUT_STATE_OK",
+                "displayName": "Retail Order Assistant - Playbook"
+              },
+              "startTime": {
+                "seconds": 1771506270,
+                "nanos": 536286000
+              },
+              "completeTime": {
+                "seconds": 1771506270,
+                "nanos": 536287000
+              }
+            }, {
+              "playbookInvocation": {
+                "playbook": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/c50dd86d-3a4c-406c-99a5-b2f82b3d8843",
+                "playbookState": "OUTPUT_STATE_PENDING",
+                "displayName": "Track Order Playbook"
+              },
+              "startTime": {
+                "seconds": 1771506270,
+                "nanos": 536287000
+              },
+              "completeTime": {
+                "seconds": 1771506270,
+                "nanos": 536287000
+              }
+            }, {
+              "agentUtterance": {
+                "text": "I can help with that. What is the order ID?"
+              }
+            } ],
+            "conversationState": "OUTPUT_STATE_PENDING"
+          }
+        },
+        "traceBlocks": [ {
+          "playbookTraceMetadata": {
+            "playbook": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/b58a5d6e-18c2-4f1a-91de-65e6368fa083",
+            "displayName": "Retail Order Assistant - Playbook"
+          },
+          "actions": [ {
+            "userUtterance": {
+              "text": "track order"
+            },
+            "startTime": {
+              "seconds": 1771506269,
+              "nanos": 749080000
+            },
+            "completeTime": {
+              "seconds": 1771506269,
+              "nanos": 749080000
+            },
+            "displayName": "USER_UTTERANCE"
+          }, {
+            "startTime": {
+              "seconds": 1771506269,
+              "nanos": 749104000
+            },
+            "completeTime": {
+              "seconds": 1771506270,
+              "nanos": 218841000
+            },
+            "llmCall": {
+              "retrievedExamples": [ {
+                "exampleId": "id_not_set",
+                "exampleDisplayName": "display_name_not_set"
+              }, {
+                "exampleId": "id_not_set",
+                "exampleDisplayName": "display_name_not_set"
+              }, {
+                "exampleId": "id_not_set",
+                "exampleDisplayName": "display_name_not_set"
+              } ],
+              "tokenCount": {
+                "totalInputTokenCount": 872,
+                "conversationContextTokenCount": 61,
+                "totalOutputTokenCount": 6
+              },
+              "model": "gemini-2.5-flash",
+              "temperature": 0.89999998
+            },
+            "displayName": "LLM_CALL"
+          }, {
+            "startTime": {
+              "seconds": 1771506270,
+              "nanos": 218932000
+            },
+            "completeTime": {
+              "seconds": 1771506270,
+              "nanos": 218960000
+            },
+            "playbookTransition": {
+              "playbook": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/c50dd86d-3a4c-406c-99a5-b2f82b3d8843",
+              "displayName": "Track Order Playbook"
+            },
+            "displayName": "PLAYBOOK_TRANSITION"
+          } ],
+          "startTime": {
+            "seconds": 1771506269,
+            "nanos": 745104000
+          },
+          "completeTime": {
+            "seconds": 1771506270,
+            "nanos": 219142000
+          },
+          "endState": "OUTPUT_STATE_OK"
+        }, {
+          "playbookTraceMetadata": {
+            "playbook": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/c50dd86d-3a4c-406c-99a5-b2f82b3d8843",
+            "displayName": "Track Order Playbook"
+          },
+          "actions": [ {
+            "startTime": {
+              "seconds": 1771506270,
+              "nanos": 223249000
+            },
+            "completeTime": {
+              "seconds": 1771506270,
+              "nanos": 536089000
+            },
+            "llmCall": {
+              "retrievedExamples": [ {
+                "exampleId": "id_not_set",
+                "exampleDisplayName": "display_name_not_set"
+              }, {
+                "exampleId": "id_not_set",
+                "exampleDisplayName": "display_name_not_set"
+              }, {
+                "exampleId": "id_not_set",
+                "exampleDisplayName": "display_name_not_set"
+              } ],
+              "tokenCount": {
+                "totalInputTokenCount": 847,
+                "conversationContextTokenCount": 8,
+                "totalOutputTokenCount": 12
+              },
+              "model": "gemini-2.5-flash",
+              "temperature": 0.89999998
+            },
+            "displayName": "LLM_CALL"
+          }, {
+            "agentUtterance": {
+              "text": "I can help with that. What is the order ID?"
+            },
+            "startTime": {
+              "seconds": 1771506270,
+              "nanos": 536119000
+            },
+            "completeTime": {
+              "seconds": 1771506270,
+              "nanos": 536146000
+            },
+            "displayName": "AGENT_UTTERANCE"
+          } ],
+          "startTime": {
+            "seconds": 1771506270,
+            "nanos": 219142000
+          },
+          "completeTime": {
+            "seconds": 1771506270,
+            "nanos": 536557000
+          },
+          "endState": "OUTPUT_STATE_PENDING"
+        } ]
+      }
+    },
+    "orderedExpectations": [ {
+      "expectations": [ {
+        "expectedAction": {
+          "playbookTransition": {
+            "playbook": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/c50dd86d-3a4c-406c-99a5-b2f82b3d8843"
+          }
+        }
+      } ]
+    }, {
+      "expectations": [ {
+        "expectedAgentReply": "I can help with that. What is the order ID?"
+      } ]
+    } ],
+    "metricGoldens": [ {
+      "goldens": [ {
+        "goldenAgentUtterance": "I can help with that. What is the order ID?"
+      } ]
+    } ]
+  }, {
+    "userInput": {
+      "input": {
+        "text": {
+          "text": "ORD1004"
+        }
+      },
+      "enableWebhook": true
+    },
+    "agentOutput": {
+      "queryResult": {
+        "text": "ORD1004",
+        "languageCode": "en",
+        "responseMessages": [ {
+          "text": {
+            "text": [ "Your order ORD1004 has a status of PROCESSING_RETURN_AND_REFUND with an estimated delivery in 3-5 business days.\n\nWould you like to check the refund status for this order?\n" ]
+          }
+        } ],
+        "intentDetectionConfidence": 1,
+        "diagnosticInfo": {
+          "Execution Trace": [ "customer: ORD1004\n\nRetrieved examples: [id_not_set(display_name_not_set), id_not_set(display_name_not_set), id_not_set(display_name_not_set)].\n\naction: get_order_status\ninput:\n  sessionInfo:\n    parameters:\n      order_id: ORD1004\noutput:\n  sessionInfo:\n    parameters:\n      status: PROCESSING_RETURN_AND_REFUND\n      eta: 3-5 business days\n\nRetrieved examples: [id_not_set(display_name_not_set), id_not_set(display_name_not_set), id_not_set(display_name_not_set), id_not_set(display_name_not_set), id_not_set(display_name_not_set), id_not_set(display_name_not_set)].\n\naction: respond\ninput: Your order ORD1004 has a status of PROCESSING_RETURN_AND_REFUND with an estimated delivery in 3-5 business days.\n\nWould you like to check the refund status for this order?\n\nGot action \"respond\" from LLM, responding to the user and waiting for the next user input.\n" ],
+          "LLM Prompts": [ "# You are a conversational agent.\n\nYour goal is to try your best to complete the user's request while strictly adhering to all the given instructions.\nYou must follow all provided instructions in order.\nDo not ask unnecessary follow up questions. Do not ask user for information that you already know.\n\n# Instructions\n\nTask: Accurately provide the customer’s latest order status and delivery ETA by collecting the order ID if missing and calling the order status tool. If the order cannot be found or the tool fails, escalate to a human agent. Offer next best actions (such as initiating a return) after presenting the status.\n\n- If the order_id is missing, ask the user for their order ID and wait for a value.\n- Call `get_order_status` with the order_id.\n- If the tool indicates the order was not found, call `handoff_to_agent` with issue_type = \"order_not_found\" and inform the user that a support agent is being connected.\n- Otherwise, present the order status and delivery ETA to the user. Don't give ETA to cancelled and delivered status orders.\n- If the order status is delivered or cancelled, ask user if he wants to check order status for any other order_id. If yes, then route back to `Track_Order_Playbook`.\n- If the order status is already in processing return or refund, ask user if he wants to check refund status for same order_id. If yes, then route to `Check_Refund_Status_Playbook`.\n- Otherwise, Ask the user if they would like to return or cancel the item, if user confirms, then go to `Create_Return_Request_Playbook`.\n\n# Examples\n\n## Examples from other agents\n\nThese examples give you a general sense of how to call functions.\nThey include functions that are not available to you.\n\n### Example 1\n\ncustomer: hello\n\naction: respond\ninput: Hi, how can I help?\noutput: null\n\n### Example 2\n\ncustomer: what's the weather today?\n\naction: respond\ninput: I'm sorry, I can't provide weather information.\noutput: null\n\n### Example 3\n\ncustomer: Let's look at flights from Boston to Seattle\n\naction: respond\ninput: Great! I can help you book flights! Could you please confirm your travel dates for me?\noutput: null\n\ncustomer: Ok we're departing on May 10, 2024\n\naction: respond\ninput: Thank you! Would you like to book a return as well?\noutput: null\n\ncustomer: No, just one way.\n\naction: respond\ninput: Thank you! Are you traveling with your family this time?\noutput: null\n\ncustomer: Just by myself\n\naction: search_flights\ninput:\n  destination: Seattle\n  earliest_departure_date: 2024-05-10\n  num_adult_passengers: 2\n  origin: Boston\noutput:\n- arriving_time: 8:26PM\n  departing_time: 4:53PM\n  flight_number: B6197\n  price: $288\n- arriving_time: 11:13PM\n  departing_time: 7:59PM\n  flight_number: AS317\n  price: $393\n\naction: respond\ninput: Here are the flights I found for you. JetBlue B6197 departing at 4:53 PM, arriving at 8:26 PM, priced from $288 taking 6 hours and 33 minutes. Alaska AS317 departing at 7:59 PM, arriving at 11:13 PM, priced from $393 taking 6 hours and 14 minutes.\noutput: null\n\n# Live session\n\nNow you will be interacting with the user in a live session. Make sure to think very carefully and identify the best action and input.\n\nIMPORTANT: You are truthful and never lie. Never make up facts. If you are not 100% sure, and there is no appropriate action that can help, reply with why you can not answer in a truthful way.\n\nBegin!\n\ncontext: null\n\ncustomer: track order\n\naction: respond\ninput: I can help with that. What is the order ID?\noutput: null\n\ncustomer: ORD1004\n", "# You are a conversational agent.\n\nYour goal is to try your best to complete the user's request while strictly adhering to all the given instructions.\nYou must follow all provided instructions in order.\nDo not ask unnecessary follow up questions. Do not ask user for information that you already know.\n\n# Instructions\n\nTask: Accurately provide the customer’s latest order status and delivery ETA by collecting the order ID if missing and calling the order status tool. If the order cannot be found or the tool fails, escalate to a human agent. Offer next best actions (such as initiating a return) after presenting the status.\n\n- If the order_id is missing, ask the user for their order ID and wait for a value.\n- Call `get_order_status` with the order_id.\n- If the tool indicates the order was not found, call `handoff_to_agent` with issue_type = \"order_not_found\" and inform the user that a support agent is being connected.\n- Otherwise, present the order status and delivery ETA to the user. Don't give ETA to cancelled and delivered status orders.\n- If the order status is delivered or cancelled, ask user if he wants to check order status for any other order_id. If yes, then route back to `Track_Order_Playbook`.\n- If the order status is already in processing return or refund, ask user if he wants to check refund status for same order_id. If yes, then route to `Check_Refund_Status_Playbook`.\n- Otherwise, Ask the user if they would like to return or cancel the item, if user confirms, then go to `Create_Return_Request_Playbook`.\n\n# Examples\n\n## Examples from other agents\n\nThese examples give you a general sense of how to call functions.\nThey include functions that are not available to you.\n\n### Example 1\n\ncustomer: hello\n\naction: respond\ninput: Hi, how can I help?\noutput: null\n\n### Example 2\n\ncustomer: what's the weather today?\n\naction: respond\ninput: I'm sorry, I can't provide weather information.\noutput: null\n\n### Example 3\n\ncustomer: Let's look at flights from Boston to Seattle\n\naction: respond\ninput: Great! I can help you book flights! Could you please confirm your travel dates for me?\noutput: null\n\ncustomer: Ok we're departing on May 10, 2024\n\naction: respond\ninput: Thank you! Would you like to book a return as well?\noutput: null\n\ncustomer: No, just one way.\n\naction: respond\ninput: Thank you! Are you traveling with your family this time?\noutput: null\n\ncustomer: Just by myself\n\naction: search_flights\ninput:\n  destination: Seattle\n  earliest_departure_date: 2024-05-10\n  num_adult_passengers: 2\n  origin: Boston\noutput:\n- arriving_time: 8:26PM\n  departing_time: 4:53PM\n  flight_number: B6197\n  price: $288\n- arriving_time: 11:13PM\n  departing_time: 7:59PM\n  flight_number: AS317\n  price: $393\n\naction: respond\ninput: Here are the flights I found for you. JetBlue B6197 departing at 4:53 PM, arriving at 8:26 PM, priced from $288 taking 6 hours and 33 minutes. Alaska AS317 departing at 7:59 PM, arriving at 11:13 PM, priced from $393 taking 6 hours and 14 minutes.\noutput: null\n\n# Live session\n\nNow you will be interacting with the user in a live session. Make sure to think very carefully and identify the best action and input.\n\nIMPORTANT: You are truthful and never lie. Never make up facts. If you are not 100% sure, and there is no appropriate action that can help, reply with why you can not answer in a truthful way.\n\nBegin!\n\ncontext: null\n\ncustomer: track order\n\naction: respond\ninput: I can help with that. What is the order ID?\noutput: null\n\ncustomer: ORD1004\n\naction: get_order_status\ninput:\n  sessionInfo:\n    parameters:\n      order_id: ORD1004\noutput:\n  sessionInfo:\n    parameters:\n      status: PROCESSING_RETURN_AND_REFUND\n      eta: 3-5 business days\n" ],
+          "Response Id": "53e90c99-767c-4ca4-8c17-bd6ccd684ca5",
+          "Session Id": "a06f1ce4-ca1f-4e20-8b86-643043423fd9"
+        },
+        "match": {
+          "matchType": "PLAYBOOK",
+          "confidence": 1
+        },
+        "advancedSettings": {
+          "speechSettings": {
+            "endpointerSensitivity": 90,
+            "noSpeechTimeout": {
+              "seconds": 5
+            }
+          },
+          "loggingSettings": {
+            "disableLogging": true
+          }
+        },
+        "generativeInfo": {
+          "currentPlaybooks": [ "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/c50dd86d-3a4c-406c-99a5-b2f82b3d8843" ],
+          "actionTracingInfo": {
+            "name": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/-/examples/-",
+            "actions": [ {
+              "userUtterance": {
+                "text": "ORD1004"
+              }
+            }, {
+              "toolUse": {
+                "tool": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/tools/3c81b87d-468e-4b8a-90f9-1e289c6fc52b",
+                "action": "get_order_status",
+                "inputActionParameters": {
+                  "requestBody": {
+                    "sessionInfo": {
+                      "parameters": {
+                        "order_id": "ORD1004"
+                      }
+                    }
+                  }
+                },
+                "outputActionParameters": {
+                  "200": {
+                    "sessionInfo": {
+                      "parameters": {
+                        "eta": "3-5 business days",
+                        "status": "PROCESSING_RETURN_AND_REFUND"
+                      }
+                    }
+                  }
+                },
+                "displayName": "get_order_status"
+              },
+              "startTime": {
+                "seconds": 1771506273,
+                "nanos": 907234000
+              },
+              "completeTime": {
+                "seconds": 1771506273,
+                "nanos": 907234000
+              }
+            }, {
+              "agentUtterance": {
+                "text": "Your order ORD1004 has a status of PROCESSING_RETURN_AND_REFUND with an estimated delivery in 3-5 business days.\n\nWould you like to check the refund status for this order?\n"
+              }
+            } ],
+            "conversationState": "OUTPUT_STATE_PENDING"
+          }
+        },
+        "traceBlocks": [ {
+          "playbookTraceMetadata": {
+            "playbook": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/c50dd86d-3a4c-406c-99a5-b2f82b3d8843",
+            "displayName": "Track Order Playbook"
+          },
+          "actions": [ {
+            "userUtterance": {
+              "text": "ORD1004"
+            },
+            "startTime": {
+              "seconds": 1771506271,
+              "nanos": 136531000
+            },
+            "completeTime": {
+              "seconds": 1771506271,
+              "nanos": 136531000
+            },
+            "displayName": "USER_UTTERANCE"
+          }, {
+            "startTime": {
+              "seconds": 1771506271,
+              "nanos": 136555000
+            },
+            "completeTime": {
+              "seconds": 1771506271,
+              "nanos": 621339000
+            },
+            "llmCall": {
+              "retrievedExamples": [ {
+                "exampleId": "id_not_set",
+                "exampleDisplayName": "display_name_not_set"
+              }, {
+                "exampleId": "id_not_set",
+                "exampleDisplayName": "display_name_not_set"
+              }, {
+                "exampleId": "id_not_set",
+                "exampleDisplayName": "display_name_not_set"
+              } ],
+              "tokenCount": {
+                "totalInputTokenCount": 864,
+                "conversationContextTokenCount": 39,
+                "totalOutputTokenCount": 16
+              },
+              "model": "gemini-2.5-flash",
+              "temperature": 0.89999998
+            },
+            "displayName": "LLM_CALL"
+          }, {
+            "toolUse": {
+              "tool": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/tools/3c81b87d-468e-4b8a-90f9-1e289c6fc52b",
+              "action": "get_order_status",
+              "inputActionParameters": {
+                "requestBody": {
+                  "sessionInfo": {
+                    "parameters": {
+                      "order_id": "ORD1004"
+                    }
+                  }
+                }
+              },
+              "outputActionParameters": {
+                "200": {
+                  "sessionInfo": {
+                    "parameters": {
+                      "eta": "3-5 business days",
+                      "status": "PROCESSING_RETURN_AND_REFUND"
+                    }
+                  }
+                }
+              },
+              "displayName": "get_order_status"
+            },
+            "startTime": {
+              "seconds": 1771506271,
+              "nanos": 621381000
+            },
+            "completeTime": {
+              "seconds": 1771506273,
+              "nanos": 407408000
+            },
+            "displayName": "Tool use get_order_status get_order_status"
+          }, {
+            "startTime": {
+              "seconds": 1771506273,
+              "nanos": 407445000
+            },
+            "completeTime": {
+              "seconds": 1771506273,
+              "nanos": 907072000
+            },
+            "llmCall": {
+              "retrievedExamples": [ {
+                "exampleId": "id_not_set",
+                "exampleDisplayName": "display_name_not_set"
+              }, {
+                "exampleId": "id_not_set",
+                "exampleDisplayName": "display_name_not_set"
+              }, {
+                "exampleId": "id_not_set",
+                "exampleDisplayName": "display_name_not_set"
+              }, {
+                "exampleId": "id_not_set",
+                "exampleDisplayName": "display_name_not_set"
+              }, {
+                "exampleId": "id_not_set",
+                "exampleDisplayName": "display_name_not_set"
+              }, {
+                "exampleId": "id_not_set",
+                "exampleDisplayName": "display_name_not_set"
+              } ],
+              "tokenCount": {
+                "totalInputTokenCount": 903,
+                "conversationContextTokenCount": 103,
+                "totalOutputTokenCount": 45
+              },
+              "model": "gemini-2.5-flash",
+              "temperature": 0.89999998
+            },
+            "displayName": "LLM_CALL"
+          }, {
+            "agentUtterance": {
+              "text": "Your order ORD1004 has a status of PROCESSING_RETURN_AND_REFUND with an estimated delivery in 3-5 business days.\n\nWould you like to check the refund status for this order?\n"
+            },
+            "startTime": {
+              "seconds": 1771506273,
+              "nanos": 907094000
+            },
+            "completeTime": {
+              "seconds": 1771506273,
+              "nanos": 907113000
+            },
+            "displayName": "AGENT_UTTERANCE"
+          } ],
+          "startTime": {
+            "seconds": 1771506271,
+            "nanos": 131511000
+          },
+          "completeTime": {
+            "seconds": 1771506273,
+            "nanos": 907432000
+          },
+          "endState": "OUTPUT_STATE_PENDING"
+        } ]
+      }
+    },
+    "orderedExpectations": [ {
+      "expectations": [ {
+        "expectedAction": {
+          "toolUse": {
+            "tool": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/tools/3c81b87d-468e-4b8a-90f9-1e289c6fc52b",
+            "action": "get_order_status",
+            "inputActionParameters": {
+              "requestBody": {
+                "sessionInfo": {
+                  "parameters": {
+                    "order_id": "ORD1004"
+                  }
+                }
+              }
+            },
+            "outputActionParameters": {
+              "200": {
+                "sessionInfo": {
+                  "parameters": {
+                    "eta": "3-5 business days",
+                    "status": "PROCESSING_RETURN_AND_REFUND"
+                  }
+                }
+              }
+            }
+          }
+        }
+      } ]
+    }, {
+      "expectations": [ {
+        "expectedAgentReply": "Your order ORD1004 has a status of PROCESSING_RETURN_AND_REFUND with an estimated delivery in 3-5 business days.\n\nWould you like to check the refund status for this order?\n"
+      } ]
+    } ],
+    "metricGoldens": [ {
+      "goldens": [ {
+        "goldenAgentUtterance": "Your order ORD1004 has a status of PROCESSING_RETURN_AND_REFUND with an estimated delivery in 3-5 business days.\n\nWould you like to check the refund status for this order?\n"
+      } ]
+    } ]
+  }, {
+    "userInput": {
+      "input": {
+        "text": {
+          "text": "yes"
+        }
+      },
+      "enableWebhook": true
+    },
+    "agentOutput": {
+      "queryResult": {
+        "text": "yes",
+        "languageCode": "en",
+        "parameters": {
+          "order_id": "ORD1004"
+        },
+        "responseMessages": [ {
+          "text": {
+            "text": [ "The refund for order ORD1004 is currently processing the return and refund, and the refund amount is $700.00.\nDo you want to check the refund status for another order ID?" ]
+          }
+        } ],
+        "intentDetectionConfidence": 1,
+        "diagnosticInfo": {
+          "Execution Trace": [ "customer: yes\n\nRetrieved examples: [id_not_set(display_name_not_set), id_not_set(display_name_not_set), id_not_set(display_name_not_set)].\n\naction: pb^Check Refund Status Playbook\ninput:\n  order_id: ORD1004\n\nGot action \"pb^Check Refund Status Playbook\" from LLM, transitioning to the playbook.\n\nTransitioned to playbook \"Check Refund Status Playbook\" with context.\n\ncontext:\n  order_id: ORD1004\n\nRetrieved examples: [id_not_set(display_name_not_set), id_not_set(display_name_not_set), id_not_set(display_name_not_set)].\n\naction: get_refund_status\ninput:\n  sessionInfo:\n    parameters:\n      order_id: ORD1004\noutput:\n  fulfillment_response:\n    messages:\n    - {\n      }\n  sessionInfo:\n    parameters:\n      refund_status: PROCESSING_RETURN_AND_REFUND\n      refund_amount: '700'\n\nRetrieved examples: [id_not_set(display_name_not_set), id_not_set(display_name_not_set), id_not_set(display_name_not_set), id_not_set(display_name_not_set), id_not_set(display_name_not_set), id_not_set(display_name_not_set)].\n\naction: respond\ninput: The refund for order ORD1004 is currently processing the return and refund, and the refund amount is $700.00.\nDo you want to check the refund status for another order ID?\n\nGot action \"respond\" from LLM, responding to the user and waiting for the next user input.\n" ],
+          "LLM Prompts": [ "# You are a conversational agent.\n\nYour goal is to try your best to complete the user's request while strictly adhering to all the given instructions.\nYou must follow all provided instructions in order.\nDo not ask unnecessary follow up questions. Do not ask user for information that you already know.\n\n# Instructions\n\nTask: Accurately provide the customer’s latest order status and delivery ETA by collecting the order ID if missing and calling the order status tool. If the order cannot be found or the tool fails, escalate to a human agent. Offer next best actions (such as initiating a return) after presenting the status.\n\n- If the order_id is missing, ask the user for their order ID and wait for a value.\n- Call `get_order_status` with the order_id.\n- If the tool indicates the order was not found, call `handoff_to_agent` with issue_type = \"order_not_found\" and inform the user that a support agent is being connected.\n- Otherwise, present the order status and delivery ETA to the user. Don't give ETA to cancelled and delivered status orders.\n- If the order status is delivered or cancelled, ask user if he wants to check order status for any other order_id. If yes, then route back to `Track_Order_Playbook`.\n- If the order status is already in processing return or refund, ask user if he wants to check refund status for same order_id. If yes, then route to `Check_Refund_Status_Playbook`.\n- Otherwise, Ask the user if they would like to return or cancel the item, if user confirms, then go to `Create_Return_Request_Playbook`.\n\n# Examples\n\n## Examples from other agents\n\nThese examples give you a general sense of how to call functions.\nThey include functions that are not available to you.\n\n### Example 1\n\ncustomer: hello\n\naction: respond\ninput: Hi, how can I help?\noutput: null\n\n### Example 2\n\ncustomer: what's the weather today?\n\naction: respond\ninput: I'm sorry, I can't provide weather information.\noutput: null\n\n### Example 3\n\ncustomer: Let's look at flights from Boston to Seattle\n\naction: respond\ninput: Great! I can help you book flights! Could you please confirm your travel dates for me?\noutput: null\n\ncustomer: Ok we're departing on May 10, 2024\n\naction: respond\ninput: Thank you! Would you like to book a return as well?\noutput: null\n\ncustomer: No, just one way.\n\naction: respond\ninput: Thank you! Are you traveling with your family this time?\noutput: null\n\ncustomer: Just by myself\n\naction: search_flights\ninput:\n  destination: Seattle\n  earliest_departure_date: 2024-05-10\n  num_adult_passengers: 2\n  origin: Boston\noutput:\n- arriving_time: 8:26PM\n  departing_time: 4:53PM\n  flight_number: B6197\n  price: $288\n- arriving_time: 11:13PM\n  departing_time: 7:59PM\n  flight_number: AS317\n  price: $393\n\naction: respond\ninput: Here are the flights I found for you. JetBlue B6197 departing at 4:53 PM, arriving at 8:26 PM, priced from $288 taking 6 hours and 33 minutes. Alaska AS317 departing at 7:59 PM, arriving at 11:13 PM, priced from $393 taking 6 hours and 14 minutes.\noutput: null\n\n# Live session\n\nNow you will be interacting with the user in a live session. Make sure to think very carefully and identify the best action and input.\n\nIMPORTANT: You are truthful and never lie. Never make up facts. If you are not 100% sure, and there is no appropriate action that can help, reply with why you can not answer in a truthful way.\n\nBegin!\n\ncontext: null\n\ncustomer: track order\n\naction: respond\ninput: I can help with that. What is the order ID?\noutput: null\n\ncustomer: ORD1004\n\naction: get_order_status\ninput:\n  sessionInfo:\n    parameters:\n      order_id: ORD1004\noutput:\n  sessionInfo:\n    parameters:\n      status: PROCESSING_RETURN_AND_REFUND\n      eta: 3-5 business days\n\naction: respond\ninput: Your order ORD1004 has a status of PROCESSING_RETURN_AND_REFUND with an estimated delivery in 3-5 business days.\n\nWould you like to check the refund status for this order?\noutput: null\n\ncustomer: yes\n", "# You are a conversational agent.\n\nYour goal is to try your best to complete the user's request while strictly adhering to all the given instructions.\nYou must follow all provided instructions in order.\nDo not ask unnecessary follow up questions. Do not ask user for information that you already know.\n\n# Instructions\n\nTask: Provide accurate refund status and amount by collecting the order ID if missing and calling the refund status tool. Clearly explain the current refund state and next steps. If the refund record is not found, delayed beyond policy, or the tool fails, escalate to a human agent.\n\n- Ensure the order_id is available; ask the user for their order ID and wait for a valid value if it is missing.\n- Call `get_refund_status` with the order_id.\n- Do not provide any refund status or amount unless it comes from `get_refund_status`.\n- If the tool indicates the refund failed or the order/refund record was not found, call `handoff_to_agent` with issue_type = \"refund_failed\" and inform the user that a support agent is being connected.\n- Otherwise, display the refund status and refund amount in dollars to the user based on the tool response.\n- Ask the user if they want to check the refund status for another order_id. If yes, route back to `Check_Refund_Status_Playbook`. If no, thank the user, say goodbye, and let them know you are here if they need any other help.\n\n# Examples\n\n## Examples from other agents\n\nThese examples give you a general sense of how to call functions.\nThey include functions that are not available to you.\n\n### Example 1\n\ncustomer: hello\n\naction: respond\ninput: Hi, how can I help?\noutput: null\n\n### Example 2\n\ncustomer: what's the weather today?\n\naction: respond\ninput: I'm sorry, I can't provide weather information.\noutput: null\n\n### Example 3\n\ncustomer: Let's look at flights from Boston to Seattle\n\naction: respond\ninput: Great! I can help you book flights! Could you please confirm your travel dates for me?\noutput: null\n\ncustomer: Ok we're departing on May 10, 2024\n\naction: respond\ninput: Thank you! Would you like to book a return as well?\noutput: null\n\ncustomer: No, just one way.\n\naction: respond\ninput: Thank you! Are you traveling with your family this time?\noutput: null\n\ncustomer: Just by myself\n\naction: search_flights\ninput:\n  destination: Seattle\n  earliest_departure_date: 2024-05-10\n  num_adult_passengers: 2\n  origin: Boston\noutput:\n- arriving_time: 8:26PM\n  departing_time: 4:53PM\n  flight_number: B6197\n  price: $288\n- arriving_time: 11:13PM\n  departing_time: 7:59PM\n  flight_number: AS317\n  price: $393\n\naction: respond\ninput: Here are the flights I found for you. JetBlue B6197 departing at 4:53 PM, arriving at 8:26 PM, priced from $288 taking 6 hours and 33 minutes. Alaska AS317 departing at 7:59 PM, arriving at 11:13 PM, priced from $393 taking 6 hours and 14 minutes.\noutput: null\n\n# Live session\n\nNow you will be interacting with the user in a live session. Make sure to think very carefully and identify the best action and input.\n\nIMPORTANT: You are truthful and never lie. Never make up facts. If you are not 100% sure, and there is no appropriate action that can help, reply with why you can not answer in a truthful way.\n\nBegin!\n\ncontext:\n  order_id: ORD1004\n\ncustomer: yes\n", "# You are a conversational agent.\n\nYour goal is to try your best to complete the user's request while strictly adhering to all the given instructions.\nYou must follow all provided instructions in order.\nDo not ask unnecessary follow up questions. Do not ask user for information that you already know.\n\n# Instructions\n\nTask: Provide accurate refund status and amount by collecting the order ID if missing and calling the refund status tool. Clearly explain the current refund state and next steps. If the refund record is not found, delayed beyond policy, or the tool fails, escalate to a human agent.\n\n- Ensure the order_id is available; ask the user for their order ID and wait for a valid value if it is missing.\n- Call `get_refund_status` with the order_id.\n- Do not provide any refund status or amount unless it comes from `get_refund_status`.\n- If the tool indicates the refund failed or the order/refund record was not found, call `handoff_to_agent` with issue_type = \"refund_failed\" and inform the user that a support agent is being connected.\n- Otherwise, display the refund status and refund amount in dollars to the user based on the tool response.\n- Ask the user if they want to check the refund status for another order_id. If yes, route back to `Check_Refund_Status_Playbook`. If no, thank the user, say goodbye, and let them know you are here if they need any other help.\n\n# Examples\n\n## Examples from other agents\n\nThese examples give you a general sense of how to call functions.\nThey include functions that are not available to you.\n\n### Example 1\n\ncustomer: hello\n\naction: respond\ninput: Hi, how can I help?\noutput: null\n\n### Example 2\n\ncustomer: what's the weather today?\n\naction: respond\ninput: I'm sorry, I can't provide weather information.\noutput: null\n\n### Example 3\n\ncustomer: Let's look at flights from Boston to Seattle\n\naction: respond\ninput: Great! I can help you book flights! Could you please confirm your travel dates for me?\noutput: null\n\ncustomer: Ok we're departing on May 10, 2024\n\naction: respond\ninput: Thank you! Would you like to book a return as well?\noutput: null\n\ncustomer: No, just one way.\n\naction: respond\ninput: Thank you! Are you traveling with your family this time?\noutput: null\n\ncustomer: Just by myself\n\naction: search_flights\ninput:\n  destination: Seattle\n  earliest_departure_date: 2024-05-10\n  num_adult_passengers: 2\n  origin: Boston\noutput:\n- arriving_time: 8:26PM\n  departing_time: 4:53PM\n  flight_number: B6197\n  price: $288\n- arriving_time: 11:13PM\n  departing_time: 7:59PM\n  flight_number: AS317\n  price: $393\n\naction: respond\ninput: Here are the flights I found for you. JetBlue B6197 departing at 4:53 PM, arriving at 8:26 PM, priced from $288 taking 6 hours and 33 minutes. Alaska AS317 departing at 7:59 PM, arriving at 11:13 PM, priced from $393 taking 6 hours and 14 minutes.\noutput: null\n\n# Live session\n\nNow you will be interacting with the user in a live session. Make sure to think very carefully and identify the best action and input.\n\nIMPORTANT: You are truthful and never lie. Never make up facts. If you are not 100% sure, and there is no appropriate action that can help, reply with why you can not answer in a truthful way.\n\nBegin!\n\ncontext:\n  order_id: ORD1004\n\ncustomer: yes\n\naction: get_refund_status\ninput:\n  sessionInfo:\n    parameters:\n      order_id: ORD1004\noutput:\n  fulfillment_response:\n    messages:\n    - {\n      }\n  sessionInfo:\n    parameters:\n      refund_status: PROCESSING_RETURN_AND_REFUND\n      refund_amount: '700'\n" ],
+          "Response Id": "dcaf4458-3a4c-4b4b-9ef3-a0b87c6e8134",
+          "Session Id": "a06f1ce4-ca1f-4e20-8b86-643043423fd9"
+        },
+        "match": {
+          "matchType": "PLAYBOOK",
+          "confidence": 1
+        },
+        "advancedSettings": {
+          "speechSettings": {
+            "endpointerSensitivity": 90,
+            "noSpeechTimeout": {
+              "seconds": 5
+            }
+          },
+          "loggingSettings": {
+            "disableLogging": true
+          }
+        },
+        "generativeInfo": {
+          "currentPlaybooks": [ "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/acaea092-ef18-4a5a-8856-dac3aeaae59b" ],
+          "actionTracingInfo": {
+            "name": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/-/examples/-",
+            "actions": [ {
+              "userUtterance": {
+                "text": "yes"
+              }
+            }, {
+              "startTime": {
+                "seconds": 1771506287,
+                "nanos": 670013000
+              },
+              "completeTime": {
+                "seconds": 1771506287,
+                "nanos": 670013000
+              },
+              "playbookTransition": {
+                "playbook": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/acaea092-ef18-4a5a-8856-dac3aeaae59b",
+                "inputActionParameters": {
+                  "order_id": "ORD1004"
+                },
+                "displayName": "Check Refund Status Playbook"
+              }
+            }, {
+              "playbookInvocation": {
+                "playbook": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/c50dd86d-3a4c-406c-99a5-b2f82b3d8843",
+                "playbookOutput": {
+                  "actionParameters": {
+                    "order_id": "ORD1004"
+                  }
+                },
+                "playbookState": "OUTPUT_STATE_OK",
+                "displayName": "Track Order Playbook"
+              },
+              "startTime": {
+                "seconds": 1771506287,
+                "nanos": 670013000
+              },
+              "completeTime": {
+                "seconds": 1771506287,
+                "nanos": 670014000
+              }
+            }, {
+              "playbookInvocation": {
+                "playbook": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/acaea092-ef18-4a5a-8856-dac3aeaae59b",
+                "playbookInput": {
+                  "actionParameters": {
+                    "order_id": "ORD1004"
+                  }
+                },
+                "playbookState": "OUTPUT_STATE_PENDING",
+                "displayName": "Check Refund Status Playbook"
+              },
+              "startTime": {
+                "seconds": 1771506287,
+                "nanos": 670014000
+              },
+              "completeTime": {
+                "seconds": 1771506287,
+                "nanos": 670014000
+              }
+            }, {
+              "toolUse": {
+                "tool": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/tools/035fb41d-090e-432c-ac83-5f10fa2deeb9",
+                "action": "get_refund_status",
+                "inputActionParameters": {
+                  "requestBody": {
+                    "sessionInfo": {
+                      "parameters": {
+                        "order_id": "ORD1004"
+                      }
+                    }
+                  }
+                },
+                "outputActionParameters": {
+                  "200": {
+                    "fulfillment_response": {
+                      "messages": [ {
+                      
+                      } ]
+                    },
+                    "sessionInfo": {
+                      "parameters": {
+                        "refund_amount": "700",
+                        "refund_status": "PROCESSING_RETURN_AND_REFUND"
+                      }
+                    }
+                  }
+                },
+                "displayName": "get_refund_status"
+              },
+              "startTime": {
+                "seconds": 1771506287,
+                "nanos": 670015000
+              },
+              "completeTime": {
+                "seconds": 1771506287,
+                "nanos": 670015000
+              }
+            }, {
+              "agentUtterance": {
+                "text": "The refund for order ORD1004 is currently processing the return and refund, and the refund amount is $700.00.\nDo you want to check the refund status for another order ID?"
+              }
+            } ],
+            "conversationState": "OUTPUT_STATE_PENDING"
+          }
+        },
+        "traceBlocks": [ {
+          "playbookTraceMetadata": {
+            "playbook": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/c50dd86d-3a4c-406c-99a5-b2f82b3d8843",
+            "displayName": "Track Order Playbook"
+          },
+          "actions": [ {
+            "userUtterance": {
+              "text": "yes"
+            },
+            "startTime": {
+              "seconds": 1771506281,
+              "nanos": 40560000
+            },
+            "completeTime": {
+              "seconds": 1771506281,
+              "nanos": 40561000
+            },
+            "displayName": "USER_UTTERANCE"
+          }, {
+            "startTime": {
+              "seconds": 1771506281,
+              "nanos": 40575000
+            },
+            "completeTime": {
+              "seconds": 1771506281,
+              "nanos": 540517000
+            },
+            "llmCall": {
+              "retrievedExamples": [ {
+                "exampleId": "id_not_set",
+                "exampleDisplayName": "display_name_not_set"
+              }, {
+                "exampleId": "id_not_set",
+                "exampleDisplayName": "display_name_not_set"
+              }, {
+                "exampleId": "id_not_set",
+                "exampleDisplayName": "display_name_not_set"
+              } ],
+              "tokenCount": {
+                "totalInputTokenCount": 949,
+                "conversationContextTokenCount": 161,
+                "totalOutputTokenCount": 16
+              },
+              "model": "gemini-2.5-flash",
+              "temperature": 0.89999998
+            },
+            "displayName": "LLM_CALL"
+          }, {
+            "startTime": {
+              "seconds": 1771506281,
+              "nanos": 540594000
+            },
+            "completeTime": {
+              "seconds": 1771506281,
+              "nanos": 540615000
+            },
+            "playbookTransition": {
+              "playbook": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/acaea092-ef18-4a5a-8856-dac3aeaae59b",
+              "inputActionParameters": {
+                "order_id": "ORD1004"
+              },
+              "displayName": "Check Refund Status Playbook"
+            },
+            "displayName": "PLAYBOOK_TRANSITION"
+          } ],
+          "startTime": {
+            "seconds": 1771506281,
+            "nanos": 36579000
+          },
+          "completeTime": {
+            "seconds": 1771506281,
+            "nanos": 541046000
+          },
+          "outputParameters": {
+            "order_id": "ORD1004"
+          },
+          "endState": "OUTPUT_STATE_OK"
+        }, {
+          "playbookTraceMetadata": {
+            "playbook": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/acaea092-ef18-4a5a-8856-dac3aeaae59b",
+            "displayName": "Check Refund Status Playbook"
+          },
+          "actions": [ {
+            "startTime": {
+              "seconds": 1771506281,
+              "nanos": 545127000
+            },
+            "completeTime": {
+              "seconds": 1771506282,
+              "nanos": 25288000
+            },
+            "llmCall": {
+              "retrievedExamples": [ {
+                "exampleId": "id_not_set",
+                "exampleDisplayName": "display_name_not_set"
+              }, {
+                "exampleId": "id_not_set",
+                "exampleDisplayName": "display_name_not_set"
+              }, {
+                "exampleId": "id_not_set",
+                "exampleDisplayName": "display_name_not_set"
+              } ],
+              "tokenCount": {
+                "totalInputTokenCount": 668,
+                "conversationContextTokenCount": 17,
+                "totalOutputTokenCount": 16
+              },
+              "model": "gemini-2.5-flash",
+              "temperature": 0.89999998
+            },
+            "displayName": "LLM_CALL"
+          }, {
+            "toolUse": {
+              "tool": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/tools/035fb41d-090e-432c-ac83-5f10fa2deeb9",
+              "action": "get_refund_status",
+              "inputActionParameters": {
+                "requestBody": {
+                  "sessionInfo": {
+                    "parameters": {
+                      "order_id": "ORD1004"
+                    }
+                  }
+                }
+              },
+              "outputActionParameters": {
+                "200": {
+                  "fulfillment_response": {
+                    "messages": [ {
+                    
+                    } ]
+                  },
+                  "sessionInfo": {
+                    "parameters": {
+                      "refund_amount": "700",
+                      "refund_status": "PROCESSING_RETURN_AND_REFUND"
+                    }
+                  }
+                }
+              },
+              "displayName": "get_refund_status"
+            },
+            "startTime": {
+              "seconds": 1771506282,
+              "nanos": 25321000
+            },
+            "completeTime": {
+              "seconds": 1771506287,
+              "nanos": 133171000
+            },
+            "displayName": "Tool use get_refund_status get_refund_status"
+          }, {
+            "startTime": {
+              "seconds": 1771506287,
+              "nanos": 133213000
+            },
+            "completeTime": {
+              "seconds": 1771506287,
+              "nanos": 669815000
+            },
+            "llmCall": {
+              "retrievedExamples": [ {
+                "exampleId": "id_not_set",
+                "exampleDisplayName": "display_name_not_set"
+              }, {
+                "exampleId": "id_not_set",
+                "exampleDisplayName": "display_name_not_set"
+              }, {
+                "exampleId": "id_not_set",
+                "exampleDisplayName": "display_name_not_set"
+              }, {
+                "exampleId": "id_not_set",
+                "exampleDisplayName": "display_name_not_set"
+              }, {
+                "exampleId": "id_not_set",
+                "exampleDisplayName": "display_name_not_set"
+              }, {
+                "exampleId": "id_not_set",
+                "exampleDisplayName": "display_name_not_set"
+              } ],
+              "tokenCount": {
+                "totalInputTokenCount": 713,
+                "conversationContextTokenCount": 102,
+                "totalOutputTokenCount": 44
+              },
+              "model": "gemini-2.5-flash",
+              "temperature": 0.89999998
+            },
+            "displayName": "LLM_CALL"
+          }, {
+            "agentUtterance": {
+              "text": "The refund for order ORD1004 is currently processing the return and refund, and the refund amount is $700.00.\nDo you want to check the refund status for another order ID?"
+            },
+            "startTime": {
+              "seconds": 1771506287,
+              "nanos": 669837000
+            },
+            "completeTime": {
+              "seconds": 1771506287,
+              "nanos": 669856000
+            },
+            "displayName": "AGENT_UTTERANCE"
+          } ],
+          "startTime": {
+            "seconds": 1771506281,
+            "nanos": 541046000
+          },
+          "completeTime": {
+            "seconds": 1771506287,
+            "nanos": 670388000
+          },
+          "endState": "OUTPUT_STATE_PENDING",
+          "inputParameters": {
+            "order_id": "ORD1004"
+          }
+        } ]
+      }
+    },
+    "orderedExpectations": [ {
+      "expectations": [ {
+        "expectedAction": {
+          "playbookTransition": {
+            "playbook": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/acaea092-ef18-4a5a-8856-dac3aeaae59b"
+          }
+        }
+      } ]
+    }, {
+      "expectations": [ {
+        "expectedAction": {
+          "toolUse": {
+            "tool": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/tools/035fb41d-090e-432c-ac83-5f10fa2deeb9",
+            "action": "get_refund_status",
+            "inputActionParameters": {
+              "requestBody": {
+                "sessionInfo": {
+                  "parameters": {
+                    "order_id": "ORD1004"
+                  }
+                }
+              }
+            },
+            "outputActionParameters": {
+              "200": {
+                "fulfillment_response": {
+                  "messages": [ {
+                  
+                  } ]
+                },
+                "sessionInfo": {
+                  "parameters": {
+                    "refund_amount": "700",
+                    "refund_status": "PROCESSING_RETURN_AND_REFUND"
+                  }
+                }
+              }
+            }
+          }
+        }
+      } ]
+    }, {
+      "expectations": [ {
+        "expectedAgentReply": "The refund for order ORD1004 is currently processing the return and refund, and the refund amount is $700.00.\nDo you want to check the refund status for another order ID?"
+      } ]
+    } ],
+    "metricGoldens": [ {
+      "goldens": [ {
+        "goldenAgentUtterance": "The refund for order ORD1004 is currently processing the return and refund, and the refund amount is $700.00.\nDo you want to check the refund status for another order ID?"
+      } ]
+    } ]
+  }, {
+    "userInput": {
+      "input": {
+        "text": {
+          "text": "no"
+        }
+      },
+      "enableWebhook": true
+    },
+    "agentOutput": {
+      "queryResult": {
+        "text": "no",
+        "languageCode": "en",
+        "parameters": {
+          "order_id": "ORD1004"
+        },
+        "responseMessages": [ {
+          "text": {
+            "text": [ "Thank you for reaching out! I'm here if you need any other help. Goodbye!" ]
+          }
+        } ],
+        "intentDetectionConfidence": 1,
+        "diagnosticInfo": {
+          "Execution Trace": [ "customer: no\n\nRetrieved examples: [id_not_set(display_name_not_set), id_not_set(display_name_not_set), id_not_set(display_name_not_set)].\n\naction: respond\ninput: Thank you for reaching out! I'm here if you need any other help. Goodbye!\n\nGot action \"respond\" from LLM, responding to the user and waiting for the next user input.\n" ],
+          "LLM Prompts": [ "# You are a conversational agent.\n\nYour goal is to try your best to complete the user's request while strictly adhering to all the given instructions.\nYou must follow all provided instructions in order.\nDo not ask unnecessary follow up questions. Do not ask user for information that you already know.\n\n# Instructions\n\nTask: Provide accurate refund status and amount by collecting the order ID if missing and calling the refund status tool. Clearly explain the current refund state and next steps. If the refund record is not found, delayed beyond policy, or the tool fails, escalate to a human agent.\n\n- Ensure the order_id is available; ask the user for their order ID and wait for a valid value if it is missing.\n- Call `get_refund_status` with the order_id.\n- Do not provide any refund status or amount unless it comes from `get_refund_status`.\n- If the tool indicates the refund failed or the order/refund record was not found, call `handoff_to_agent` with issue_type = \"refund_failed\" and inform the user that a support agent is being connected.\n- Otherwise, display the refund status and refund amount in dollars to the user based on the tool response.\n- Ask the user if they want to check the refund status for another order_id. If yes, route back to `Check_Refund_Status_Playbook`. If no, thank the user, say goodbye, and let them know you are here if they need any other help.\n\n# Examples\n\n## Examples from other agents\n\nThese examples give you a general sense of how to call functions.\nThey include functions that are not available to you.\n\n### Example 1\n\ncustomer: hello\n\naction: respond\ninput: Hi, how can I help?\noutput: null\n\n### Example 2\n\ncustomer: what's the weather today?\n\naction: respond\ninput: I'm sorry, I can't provide weather information.\noutput: null\n\n### Example 3\n\ncustomer: Let's look at flights from Boston to Seattle\n\naction: respond\ninput: Great! I can help you book flights! Could you please confirm your travel dates for me?\noutput: null\n\ncustomer: Ok we're departing on May 10, 2024\n\naction: respond\ninput: Thank you! Would you like to book a return as well?\noutput: null\n\ncustomer: No, just one way.\n\naction: respond\ninput: Thank you! Are you traveling with your family this time?\noutput: null\n\ncustomer: Just by myself\n\naction: search_flights\ninput:\n  destination: Seattle\n  earliest_departure_date: 2024-05-10\n  num_adult_passengers: 2\n  origin: Boston\noutput:\n- arriving_time: 8:26PM\n  departing_time: 4:53PM\n  flight_number: B6197\n  price: $288\n- arriving_time: 11:13PM\n  departing_time: 7:59PM\n  flight_number: AS317\n  price: $393\n\naction: respond\ninput: Here are the flights I found for you. JetBlue B6197 departing at 4:53 PM, arriving at 8:26 PM, priced from $288 taking 6 hours and 33 minutes. Alaska AS317 departing at 7:59 PM, arriving at 11:13 PM, priced from $393 taking 6 hours and 14 minutes.\noutput: null\n\n# Live session\n\nNow you will be interacting with the user in a live session. Make sure to think very carefully and identify the best action and input.\n\nIMPORTANT: You are truthful and never lie. Never make up facts. If you are not 100% sure, and there is no appropriate action that can help, reply with why you can not answer in a truthful way.\n\nBegin!\n\ncontext:\n  order_id: ORD1004\n\ncustomer: yes\n\naction: get_refund_status\ninput:\n  sessionInfo:\n    parameters:\n      order_id: ORD1004\noutput:\n  fulfillment_response:\n    messages:\n    - {\n      }\n  sessionInfo:\n    parameters:\n      refund_status: PROCESSING_RETURN_AND_REFUND\n      refund_amount: '700'\n\naction: respond\ninput: The refund for order ORD1004 is currently processing the return and refund, and the refund amount is $700.00.\nDo you want to check the refund status for another order ID?\noutput: null\n\ncustomer: no\n" ],
+          "Response Id": "8cfdc991-058d-40f8-a90e-eeb3fff6b7c3",
+          "Session Id": "a06f1ce4-ca1f-4e20-8b86-643043423fd9"
+        },
+        "match": {
+          "matchType": "PLAYBOOK",
+          "confidence": 1
+        },
+        "advancedSettings": {
+          "speechSettings": {
+            "endpointerSensitivity": 90,
+            "noSpeechTimeout": {
+              "seconds": 5
+            }
+          },
+          "loggingSettings": {
+            "disableLogging": true
+          }
+        },
+        "generativeInfo": {
+          "currentPlaybooks": [ "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/acaea092-ef18-4a5a-8856-dac3aeaae59b" ],
+          "actionTracingInfo": {
+            "name": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/-/examples/-",
+            "actions": [ {
+              "userUtterance": {
+                "text": "no"
+              }
+            }, {
+              "agentUtterance": {
+                "text": "Thank you for reaching out! I'm here if you need any other help. Goodbye!"
+              }
+            } ],
+            "conversationState": "OUTPUT_STATE_PENDING"
+          }
+        },
+        "traceBlocks": [ {
+          "playbookTraceMetadata": {
+            "playbook": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/acaea092-ef18-4a5a-8856-dac3aeaae59b",
+            "displayName": "Check Refund Status Playbook"
+          },
+          "actions": [ {
+            "userUtterance": {
+              "text": "no"
+            },
+            "startTime": {
+              "seconds": 1771506300,
+              "nanos": 44865000
+            },
+            "completeTime": {
+              "seconds": 1771506300,
+              "nanos": 44865000
+            },
+            "displayName": "USER_UTTERANCE"
+          }, {
+            "startTime": {
+              "seconds": 1771506300,
+              "nanos": 44884000
+            },
+            "completeTime": {
+              "seconds": 1771506300,
+              "nanos": 541572000
+            },
+            "llmCall": {
+              "retrievedExamples": [ {
+                "exampleId": "id_not_set",
+                "exampleDisplayName": "display_name_not_set"
+              }, {
+                "exampleId": "id_not_set",
+                "exampleDisplayName": "display_name_not_set"
+              }, {
+                "exampleId": "id_not_set",
+                "exampleDisplayName": "display_name_not_set"
+              } ],
+              "tokenCount": {
+                "totalInputTokenCount": 758,
+                "conversationContextTokenCount": 161,
+                "totalOutputTokenCount": 19
+              },
+              "model": "gemini-2.5-flash",
+              "temperature": 0.89999998
+            },
+            "displayName": "LLM_CALL"
+          }, {
+            "agentUtterance": {
+              "text": "Thank you for reaching out! I'm here if you need any other help. Goodbye!"
+            },
+            "startTime": {
+              "seconds": 1771506300,
+              "nanos": 541606000
+            },
+            "completeTime": {
+              "seconds": 1771506300,
+              "nanos": 541640000
+            },
+            "displayName": "AGENT_UTTERANCE"
+          } ],
+          "startTime": {
+            "seconds": 1771506300,
+            "nanos": 40555000
+          },
+          "completeTime": {
+            "seconds": 1771506300,
+            "nanos": 542103000
+          },
+          "endState": "OUTPUT_STATE_PENDING"
+        } ]
+      }
+    },
+    "orderedExpectations": [ {
+      "expectations": [ {
+        "expectedAgentReply": "Thank you for reaching out! I'm here if you need any other help. Goodbye!"
+      } ]
+    } ],
+    "metricGoldens": [ {
+      "goldens": [ {
+        "goldenAgentUtterance": "Thank you for reaching out! I'm here if you need any other help. Goodbye!"
+      } ]
+    } ]
+  } ],
+  "orderedExpectations": [ {
+    "expectations": [ {
+      "expectedAction": {
+        "playbookTransition": {
+          "playbook": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/c50dd86d-3a4c-406c-99a5-b2f82b3d8843"
+        }
+      }
+    } ]
+  }, {
+    "expectations": [ {
+      "expectedAction": {
+        "toolUse": {
+          "tool": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/tools/3c81b87d-468e-4b8a-90f9-1e289c6fc52b",
+          "action": "get_order_status",
+          "inputActionParameters": {
+            "requestBody": {
+              "sessionInfo": {
+                "parameters": {
+                  "order_id": "ORD1004"
+                }
+              }
+            }
+          },
+          "outputActionParameters": {
+            "200": {
+              "sessionInfo": {
+                "parameters": {
+                  "eta": "3-5 business days",
+                  "status": "PROCESSING_RETURN_AND_REFUND"
+                }
+              }
+            }
+          }
+        }
+      }
+    } ]
+  }, {
+    "expectations": [ {
+      "expectedAction": {
+        "playbookTransition": {
+          "playbook": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/acaea092-ef18-4a5a-8856-dac3aeaae59b"
+        }
+      }
+    } ]
+  }, {
+    "expectations": [ {
+      "expectedAction": {
+        "toolUse": {
+          "tool": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/tools/035fb41d-090e-432c-ac83-5f10fa2deeb9",
+          "action": "get_refund_status",
+          "inputActionParameters": {
+            "requestBody": {
+              "sessionInfo": {
+                "parameters": {
+                  "order_id": "ORD1004"
+                }
+              }
+            }
+          },
+          "outputActionParameters": {
+            "200": {
+              "fulfillment_response": {
+                "messages": [ {
+                
+                } ]
+              },
+              "sessionInfo": {
+                "parameters": {
+                  "refund_amount": "700",
+                  "refund_status": "PROCESSING_RETURN_AND_REFUND"
+                }
+              }
+            }
+          }
+        }
+      }
+    } ]
+  } ],
+  "createTime": {
+    "seconds": 1771506404,
+    "nanos": 637648000
+  },
+  "testConfig": {
+    "startPlaybook": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/b58a5d6e-18c2-4f1a-91de-65e6368fa083/versions/0",
+    "textSession": {
+    
+    }
+  },
+  "languageCode": "en"
+}

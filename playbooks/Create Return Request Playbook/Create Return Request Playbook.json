@@ -1,0 +1,55 @@
+{
+  "name": "f24f393c-589b-43e7-82af-7f849a438224",
+  "displayName": "Create Return Request Playbook",
+  "goal": "Successfully initiate a return for the customer by collecting the required order ID and return reason, confirming the action with the customer, and calling the return creation tool. Clearly communicate pickup scheduling and refund timeline. If the order is not found or the return fails, escalate to a human agent.",
+  "inputParameterDefinitions": [ {
+    "name": "order_id",
+    "description": "Order id received from Get Order status",
+    "typeSchema": {
+      "inlineSchema": {
+        "type": "STRING"
+      }
+    },
+    "parameterType": {
+      "name": "order_id",
+      "openapiJsonSchema": {
+        "type": "string"
+      }
+    }
+  } ],
+  "outputParameterDefinitions": [ {
+    "name": "order_id",
+    "description": "Order id from return request",
+    "typeSchema": {
+      "inlineSchema": {
+        "type": "STRING"
+      }
+    },
+    "parameterType": {
+      "name": "order_id",
+      "openapiJsonSchema": {
+        "type": "string"
+      }
+    }
+  } ],
+  "tokenCount": 330,
+  "referencedPlaybooks": [ "Track Order Playbook", "Check Refund Status Playbook" ],
+  "referencedTools": [ "create_return_request", "handoff_to_agent" ],
+  "instruction": {
+    "steps": [ {
+      "text": "Ensure the order_id is available from ${PLAYBOOK:Track Order Playbook}; if the order ID is not available then ask the user for their order ID and wait for a value."
+    }, {
+      "text": "Ask the user for the return reason (Damaged, Wrong item, Not needed) and wait for a return reason response out of these three options."
+    }, {
+      "text": "Call ${TOOL:create_return_request} with the order_id and return_reason."
+    }, {
+      "text": "confirm the pickup date and refund timeline to the user using the tool response."
+    }, {
+      "text": "Ask if the user wants to check order status for any other order_id. If yes, then route back to ${PLAYBOOK:Track Order Playbook} or if user wants to check refund status of same order then route to ${PLAYBOOK:Check Refund Status Playbook}."
+    } ]
+  },
+  "playbookType": "ROUTINE",
+  "codeBlock": {
+  
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "675f84f7-b8b3-4ef2-9224-9ef9f61703b4",
+  "displayName": "retail-policy-faq-datastore",
+  "description": "Datastore contains FAQ related data for Warranty policy, Return policy, shipping policy and product FAQs.",
+  "dataStoreSpec": {
+    "dataStoreConnections": [ {
+      "dataStoreType": "UNSTRUCTURED",
+      "dataStore": "projects/504822835633/locations/global/collections/default_collection/dataStores/retail-policy_1771519776734",
+      "documentProcessingMode": "DOCUMENTS",
+      "engineType": "CHAT_ENGINE",
+      "connectorConfig": {
+      
+      },
+      "createTime": {
+        "seconds": 1771519784,
+        "nanos": 433843000
+      },
+      "displayName": "retail-policy",
+      "dialogflowAddTime": {
+        "seconds": 1771519940,
+        "nanos": 415000000
+      }
+    } ],
+    "models": {
+      "summarizationModel": {
+        "model": "default"
+      },
+      "rewriterModel": {
+        "model": "default"
+      }
+    },
+    "groundingSettings": {
+    
+    },
+    "payloadSettings": {
+    
+    },
+    "mode": "MODE_DEFAULT"
+  },
+  "toolType": "CUSTOMIZED_TOOL"
+}

@@ -1,0 +1,7 @@
+{
+  "entities": [ {
+    "value": "ORD\\d+",
+    "synonyms": [ "ORD\\d+" ],
+    "languageCode": "en"
+  } ]
+}

@@ -1,0 +1,52 @@
+{
+  "name": "87e93412-e958-4baa-af06-949651676ec1",
+  "displayName": "Refund Flow",
+  "transitionRoutes": [ {
+    "condition": "$session.params.order_id != null",
+    "triggerFulfillment": {
+    
+    },
+    "targetPage": "Fetch Refund Status",
+    "name": "d68197e0-e57c-4108-8c2f-1ce49732a5c1"
+  }, {
+    "condition": "$session.params.order_id = null",
+    "triggerFulfillment": {
+    
+    },
+    "targetPage": "Ask Order ID",
+    "name": "a3ec7a1c-49a6-4c2c-be99-040e601419a8"
+  } ],
+  "eventHandlers": [ {
+    "event": "sys.no-match-default",
+    "triggerFulfillment": {
+      "messages": [ {
+        "text": {
+          "text": [ "I didn't get that. Can you say it again?", "I missed what you said. What was that?", "Sorry, could you say that again?", "Sorry, can you say that again?", "Can you say that again?", "Sorry, I didn't get that. Can you rephrase?", "Sorry, what was that?", "One more time?", "What was that?", "Say that one more time?", "I didn't get that. Can you repeat?", "I missed that, say that again?" ]
+        },
+        "languageCode": "en"
+      } ]
+    },
+    "name": "e4620bb1-c8df-44a8-91b2-5358344eb0d9"
+  }, {
+    "event": "sys.no-input-default",
+    "triggerFulfillment": {
+      "messages": [ {
+        "text": {
+          "text": [ "I didn't get that. Can you say it again?", "I missed what you said. What was that?", "Sorry, could you say that again?", "Sorry, can you say that again?", "Can you say that again?", "Sorry, I didn't get that. Can you rephrase?", "Sorry, what was that?", "One more time?", "What was that?", "Say that one more time?", "I didn't get that. Can you repeat?", "I missed that, say that again?" ]
+        },
+        "languageCode": "en"
+      } ]
+    },
+    "name": "26564209-0c7e-4353-9b90-b76e579a683d"
+  } ],
+  "nluSettings": {
+    "modelType": "MODEL_TYPE_ADVANCED",
+    "classificationThreshold": 0.30000001
+  },
+  "nluSettingsList": [ {
+    "modelType": "MODEL_TYPE_ADVANCED",
+    "classificationThreshold": 0.30000001,
+    "customConfigKey": "5e3fdfb9-7da5-4cfd-8862-d414fec7c091",
+    "languageCode": "en"
+  } ]
+}

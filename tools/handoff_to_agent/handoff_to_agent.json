@@ -1,0 +1,8 @@
+{
+  "name": "44248ae0-3846-4ca1-9df1-0e903b33e0a3",
+  "displayName": "handoff_to_agent",
+  "openApiSpec": {
+    "ignoreUnknownFields": true
+  },
+  "toolType": "CUSTOMIZED_TOOL"
+}

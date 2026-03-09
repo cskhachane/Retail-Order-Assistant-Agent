@@ -1,0 +1,37 @@
+{
+  "name": "3bae0670-0f36-4f37-ab1e-0ead74d3a171",
+  "displayName": "Ask Return Reason",
+  "form": {
+    "parameters": [ {
+      "displayName": "return_reason",
+      "required": true,
+      "entityType": "@sys.any",
+      "fillBehavior": {
+        "initialPromptFulfillment": {
+        
+        }
+      }
+    } ]
+  },
+  "entryFulfillment": {
+    "messages": [ {
+      "text": {
+        "text": [ "Please tell me the reason for return (Damaged / Wrong item / Not needed)" ]
+      },
+      "languageCode": "en"
+    } ]
+  },
+  "transitionRoutes": [ {
+    "condition": "$session.params.return_reason != null",
+    "triggerFulfillment": {
+      "messages": [ {
+        "text": {
+          "text": [ "return_reason : $session.params.return_reason" ]
+        },
+        "languageCode": "en"
+      } ]
+    },
+    "targetPage": "Create Return",
+    "name": "5b33035d-3595-4c46-bb2b-fb247a653bd0"
+  } ]
+}

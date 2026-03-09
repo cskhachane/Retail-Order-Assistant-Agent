@@ -1,0 +1,42 @@
+{
+  "name": "acaea092-ef18-4a5a-8856-dac3aeaae59b",
+  "displayName": "Check Refund Status Playbook",
+  "goal": "Provide accurate refund status and amount by collecting the order ID if missing and calling the refund status tool. Clearly explain the current refund state and next steps. If the refund record is not found, delayed beyond policy, or the tool fails, escalate to a human agent.",
+  "inputParameterDefinitions": [ {
+    "name": "order_id",
+    "description": "order id from return request",
+    "typeSchema": {
+      "inlineSchema": {
+        "type": "STRING"
+      }
+    },
+    "parameterType": {
+      "name": "order_id",
+      "openapiJsonSchema": {
+        "type": "string"
+      }
+    }
+  } ],
+  "tokenCount": 350,
+  "referencedPlaybooks": [ "Check Refund Status Playbook" ],
+  "referencedTools": [ "get_refund_status", "handoff_to_agent" ],
+  "instruction": {
+    "steps": [ {
+      "text": "Ensure the order_id is available; ask the user for their order ID and wait for a valid value if it is missing."
+    }, {
+      "text": "Call ${TOOL:get_refund_status} with the order_id."
+    }, {
+      "text": "Do not provide any refund status or amount unless it comes from ${TOOL:get_refund_status}."
+    }, {
+      "text": "If the tool indicates the refund failed or the order/refund record was not found, call ${TOOL:handoff_to_agent} with issue_type = \"refund_failed\" and inform the user that a support agent is being connected."
+    }, {
+      "text": "Otherwise, display the refund status and refund amount in dollars to the user based on the tool response."
+    }, {
+      "text": "Ask the user if they want to check the refund status for another order_id. If yes, route back to ${PLAYBOOK:Check Refund Status Playbook}. If no, thank the user, say goodbye, and let them know you are here if they need any other help."
+    } ]
+  },
+  "playbookType": "ROUTINE",
+  "codeBlock": {
+  
+  }
+}

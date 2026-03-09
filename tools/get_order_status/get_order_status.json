@@ -1,0 +1,8 @@
+{
+  "name": "3c81b87d-468e-4b8a-90f9-1e289c6fc52b",
+  "displayName": "get_order_status",
+  "openApiSpec": {
+    "ignoreUnknownFields": true
+  },
+  "toolType": "CUSTOMIZED_TOOL"
+}

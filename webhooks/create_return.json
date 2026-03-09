@@ -1,0 +1,11 @@
+{
+  "name": "7f459cdb-91c4-4576-a12b-a65003e99906",
+  "displayName": "create_return",
+  "genericWebService": {
+    "uri": "https://create-return-order-504822835633.us-central1.run.app",
+    "webhookType": "STANDARD"
+  },
+  "timeout": {
+    "seconds": 5
+  }
+}

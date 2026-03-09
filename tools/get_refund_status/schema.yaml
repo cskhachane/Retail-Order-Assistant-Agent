@@ -1,0 +1,61 @@
+openapi: 3.0.0
+info:
+  title: Retail Refund Status API
+  description: API to fetch refund status and amount for an order from BigQuery.
+  version: 1.0.0
+
+servers:
+  - url: https://get-refund-status-504822835633.us-central1.run.app
+    description: Cloud Function / Cloud Run endpoint
+
+paths:
+  /get_refund_status:
+    post:
+      summary: Get refund status
+      description: Returns refund status and refund amount for a given order_id.
+      operationId: get_refund_status
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                sessionInfo:
+                  type: object
+                  properties:
+                    parameters:
+                      type: object
+                      properties:
+                        order_id:
+                          type: string
+                          example: "ORD1001"
+      responses:
+        "200":
+          description: Successful response with refund status and amount
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  fulfillment_response:
+                    type: object
+                    properties:
+                      messages:
+                        type: array
+                        items:
+                          type: object
+                  sessionInfo:
+                    type: object
+                    properties:
+                      parameters:
+                        type: object
+                        properties:
+                          refund_status:
+                            type: string
+                            example: "REFUND_IN_PROGRESS"
+                          refund_amount:
+                            type: number
+                            example: 1499.0
+        "400":
+          description: Invalid request (missing order_id)

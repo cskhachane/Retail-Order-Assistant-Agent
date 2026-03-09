@@ -1,0 +1,485 @@
+{
+  "name": "dd87cdf5-b955-4c72-b2f7-6e0913d83a79",
+  "displayName": "order_status_return_item_refund_status",
+  "conversationTurns": [ {
+    "userInput": {
+      "input": {
+        "text": {
+          "text": "hi"
+        }
+      },
+      "enableWebhook": true
+    },
+    "agentOutput": {
+      "queryResult": {
+        "parameters": {
+          "conversation-redaction": true
+        },
+        "responseMessages": [ {
+          "text": {
+            "text": [ "Hi! I can help you track orders, initiate returns, or check refunds.\nTry saying: “Track my order” or “Return my item” or \"Check Refund Status\"" ],
+            "redactedText": [ "Hi! I can help you track orders, initiate returns, or check refunds.\nTry saying: “Track my order” or “Return my item” or \"Check Refund Status\"" ]
+          }
+        } ],
+        "currentPage": {
+          "name": "Start Page",
+          "flow": "Default Start Flow"
+        },
+        "diagnosticInfo": {
+          "Triggered Transition Names": [ "ba17e059-6f10-4f3a-b520-f6d677de0058" ]
+        },
+        "triggerIntent": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/intents/00000000-0000-0000-0000-000000000000",
+        "currentFlow": {
+          "name": "Default Start Flow"
+        },
+        "generativeInfo": {
+          "currentPlaybooks": [ "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/" ],
+          "actionTracingInfo": {
+            "actions": [ {
+              "userUtterance": {
+                "text": "hi"
+              }
+            }, {
+              "agentUtterance": {
+                "text": "Hi! I can help you track orders, initiate returns, or check refunds.\nTry saying: “Track my order” or “Return my item” or \"Check Refund Status\""
+              }
+            } ]
+          }
+        }
+      }
+    }
+  }, {
+    "userInput": {
+      "input": {
+        "text": {
+          "text": "track order"
+        }
+      },
+      "enableWebhook": true
+    },
+    "agentOutput": {
+      "queryResult": {
+        "parameters": {
+          "conversation-redaction": true
+        },
+        "responseMessages": [ {
+          "text": {
+            "text": [ "Please share your order ID" ],
+            "redactedText": [ "Please share your order ID" ]
+          }
+        } ],
+        "currentPage": {
+          "name": "Ask Order ID",
+          "flow": "Order Tracking Flow"
+        },
+        "diagnosticInfo": {
+          "Triggered Transition Names": [ "a4c3e055-6779-4ea0-aafb-791100ea8b72", "482494bd-2234-45ee-99bb-492ba1b96858" ]
+        },
+        "triggerIntent": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/intents/96160e2d-99d0-4748-93ff-b7c40ce39dc3",
+        "currentFlow": {
+          "name": "Order Tracking Flow"
+        },
+        "generativeInfo": {
+          "currentPlaybooks": [ "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/" ],
+          "actionTracingInfo": {
+            "actions": [ {
+              "userUtterance": {
+                "text": "track order"
+              }
+            }, {
+              "agentUtterance": {
+                "text": "Please share your order ID"
+              }
+            } ]
+          }
+        }
+      }
+    }
+  }, {
+    "userInput": {
+      "input": {
+        "text": {
+          "text": "ORD1008"
+        }
+      },
+      "enableWebhook": true
+    },
+    "agentOutput": {
+      "queryResult": {
+        "parameters": {
+          "conversation-redaction": true,
+          "eta": "3-5 business days",
+          "order_id": "ORD1008",
+          "status": "PROCESSING_RETURN_AND_REFUND"
+        },
+        "responseMessages": [ {
+          "text": {
+            "text": [ "order_id: ORD1008\n\nSTATUS : PROCESSING_RETURN_AND_REFUND\nETA : 3-5 business days\n\nDo you want to check status for any other orders?" ],
+            "redactedText": [ "order_id: ORD1008" ]
+          }
+        }, {
+          "text": {
+            "text": [ "STATUS : PROCESSING_RETURN_AND_REFUND\nETA : 3-5 business days" ],
+            "redactedText": [ "STATUS : PROCESSING_RETURN_AND_REFUND\nETA : 3-5 business days" ]
+          }
+        }, {
+          "text": {
+            "text": [ "Do you want to check status for any other orders?" ],
+            "redactedText": [ "Do you want to check status for any other orders?" ]
+          }
+        } ],
+        "currentPage": {
+          "name": "Redirect Page",
+          "flow": "Order Tracking Flow"
+        },
+        "diagnosticInfo": {
+          "Triggered Transition Names": [ "98d1d19e-b589-4b5f-928c-16673aa4190f", "cdd1cfb4-353e-435b-88c9-1dfced50c4f5" ]
+        },
+        "currentFlow": {
+          "name": "Order Tracking Flow"
+        },
+        "generativeInfo": {
+          "currentPlaybooks": [ "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/" ],
+          "actionTracingInfo": {
+            "actions": [ {
+              "userUtterance": {
+                "text": "ORD1008"
+              }
+            }, {
+              "agentUtterance": {
+                "text": "order_id: ORD1008\nSTATUS : PROCESSING_RETURN_AND_REFUND\nETA : 3-5 business days\nDo you want to check status for any other orders?"
+              }
+            } ]
+          }
+        }
+      }
+    }
+  }, {
+    "userInput": {
+      "input": {
+        "text": {
+          "text": "yes"
+        }
+      },
+      "enableWebhook": true
+    },
+    "agentOutput": {
+      "queryResult": {
+        "parameters": {
+          "conversation-redaction": true,
+          "eta": "3-5 business days"
+        },
+        "responseMessages": [ {
+          "text": {
+            "text": [ "Please share your order ID" ],
+            "redactedText": [ "Please share your order ID" ]
+          }
+        } ],
+        "currentPage": {
+          "name": "Ask Order ID",
+          "flow": "Order Tracking Flow"
+        },
+        "diagnosticInfo": {
+          "Triggered Transition Names": [ "0db225ac-0a37-422c-a144-3b67801d9ce2", "482494bd-2234-45ee-99bb-492ba1b96858" ]
+        },
+        "triggerIntent": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/intents/3e45ad82-7185-4d11-8200-4faa51d9021e",
+        "currentFlow": {
+          "name": "Order Tracking Flow"
+        },
+        "generativeInfo": {
+          "currentPlaybooks": [ "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/" ],
+          "actionTracingInfo": {
+            "actions": [ {
+              "userUtterance": {
+                "text": "yes"
+              }
+            }, {
+              "agentUtterance": {
+                "text": "Please share your order ID"
+              }
+            } ]
+          }
+        }
+      }
+    }
+  }, {
+    "userInput": {
+      "input": {
+        "text": {
+          "text": "Wrong item"
+        }
+      },
+      "enableWebhook": true
+    },
+    "agentOutput": {
+      "queryResult": {
+        "parameters": {
+          "conversation-redaction": true,
+          "eta": "3-5 business days"
+        },
+        "responseMessages": [ {
+          "text": {
+            "text": [ "order_id: item\n\nPlease verify and enter your order id again or talk to the agent." ],
+            "redactedText": [ "order_id: item" ]
+          }
+        }, {
+          "text": {
+            "text": [ "Please verify and enter your order id again or talk to the agent." ],
+            "redactedText": [ "Please verify and enter your order id again or talk to the agent." ]
+          }
+        } ],
+        "currentPage": {
+          "name": "Order Not Found Page",
+          "flow": "Order Tracking Flow"
+        },
+        "diagnosticInfo": {
+          "Triggered Transition Names": [ "98d1d19e-b589-4b5f-928c-16673aa4190f", "6e721f3b-8dd7-4638-8892-53455bb3a8ca" ]
+        },
+        "currentFlow": {
+          "name": "Order Tracking Flow"
+        },
+        "generativeInfo": {
+          "currentPlaybooks": [ "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/" ],
+          "actionTracingInfo": {
+            "actions": [ {
+              "userUtterance": {
+                "text": "Wrong item"
+              }
+            }, {
+              "agentUtterance": {
+                "text": "order_id: item\nPlease verify and enter your order id again or talk to the agent."
+              }
+            } ]
+          }
+        }
+      }
+    }
+  }, {
+    "userInput": {
+      "input": {
+        "text": {
+          "text": "yes show me refund status"
+        }
+      },
+      "enableWebhook": true
+    },
+    "agentOutput": {
+      "queryResult": {
+        "parameters": {
+          "conversation-redaction": true,
+          "eta": "3-5 business days"
+        },
+        "responseMessages": [ {
+          "text": {
+            "text": [ "Please verify and enter your order id again or talk to the agent." ],
+            "redactedText": [ "Please verify and enter your order id again or talk to the agent." ]
+          }
+        } ],
+        "currentPage": {
+          "name": "Order Not Found Page",
+          "flow": "Order Tracking Flow"
+        },
+        "diagnosticInfo": {
+          "Triggered Transition Names": [ "c0147417-2d10-4ced-99fd-65a3e299d0c4", "6e721f3b-8dd7-4638-8892-53455bb3a8ca" ]
+        },
+        "triggerIntent": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/intents/0e1cb55b-fb30-49b2-9823-c79e4e564228",
+        "currentFlow": {
+          "name": "Order Tracking Flow"
+        },
+        "generativeInfo": {
+          "currentPlaybooks": [ "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/" ],
+          "actionTracingInfo": {
+            "actions": [ {
+              "userUtterance": {
+                "text": "yes show me refund status"
+              }
+            }, {
+              "agentUtterance": {
+                "text": "Please verify and enter your order id again or talk to the agent."
+              }
+            } ]
+          }
+        }
+      }
+    }
+  }, {
+    "userInput": {
+      "input": {
+        "text": {
+          "text": "no thanks"
+        }
+      },
+      "enableWebhook": true
+    },
+    "agentOutput": {
+      "queryResult": {
+        "parameters": {
+          "conversation-redaction": true,
+          "eta": "3-5 business days"
+        },
+        "responseMessages": [ {
+          "text": {
+            "text": [ "Please verify and enter your order id again or talk to the agent." ],
+            "redactedText": [ "Please verify and enter your order id again or talk to the agent." ]
+          }
+        } ],
+        "currentPage": {
+          "name": "Order Not Found Page",
+          "flow": "Order Tracking Flow"
+        },
+        "diagnosticInfo": {
+          "Triggered Transition Names": [ "c0147417-2d10-4ced-99fd-65a3e299d0c4", "6e721f3b-8dd7-4638-8892-53455bb3a8ca" ]
+        },
+        "triggerIntent": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/intents/0e1cb55b-fb30-49b2-9823-c79e4e564228",
+        "currentFlow": {
+          "name": "Order Tracking Flow"
+        },
+        "generativeInfo": {
+          "currentPlaybooks": [ "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/" ],
+          "actionTracingInfo": {
+            "actions": [ {
+              "userUtterance": {
+                "text": "no thanks"
+              }
+            }, {
+              "agentUtterance": {
+                "text": "Please verify and enter your order id again or talk to the agent."
+              }
+            } ]
+          }
+        }
+      }
+    }
+  } ],
+  "orderedExpectations": [ {
+    "expectations": [ {
+      "expectedAction": {
+        "playbookTransition": {
+          "playbook": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/c50dd86d-3a4c-406c-99a5-b2f82b3d8843"
+        }
+      }
+    } ]
+  }, {
+    "expectations": [ {
+      "expectedAction": {
+        "toolUse": {
+          "tool": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/tools/3c81b87d-468e-4b8a-90f9-1e289c6fc52b",
+          "action": "get_order_status",
+          "inputActionParameters": {
+            "requestBody": {
+              "sessionInfo": {
+                "parameters": {
+                  "order_id": "ORD1008"
+                }
+              }
+            }
+          },
+          "outputActionParameters": {
+            "200": {
+              "sessionInfo": {
+                "parameters": {
+                  "eta": "3-5 business days",
+                  "status": "SHIPPED"
+                }
+              }
+            }
+          }
+        }
+      }
+    } ]
+  }, {
+    "expectations": [ {
+      "expectedAction": {
+        "playbookTransition": {
+          "playbook": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/f24f393c-589b-43e7-82af-7f849a438224"
+        }
+      }
+    } ]
+  }, {
+    "expectations": [ {
+      "expectedAction": {
+        "toolUse": {
+          "tool": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/tools/238186ce-1217-4b8c-8554-4509f7892c8b",
+          "action": "create_return_order",
+          "inputActionParameters": {
+            "requestBody": {
+              "sessionInfo": {
+                "parameters": {
+                  "order_id": "ORD1008",
+                  "return_reason": "Wrong item"
+                }
+              }
+            }
+          },
+          "outputActionParameters": {
+            "200": {
+              "fulfillment_response": {
+                "messages": [ {
+                
+                } ]
+              },
+              "sessionInfo": {
+                "parameters": {
+                  "pickup_date": "2026-02-21",
+                  "refund_days": "3-5 business days"
+                }
+              }
+            }
+          }
+        }
+      }
+    } ]
+  }, {
+    "expectations": [ {
+      "expectedAction": {
+        "playbookTransition": {
+          "playbook": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/acaea092-ef18-4a5a-8856-dac3aeaae59b"
+        }
+      }
+    } ]
+  }, {
+    "expectations": [ {
+      "expectedAction": {
+        "toolUse": {
+          "tool": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/tools/035fb41d-090e-432c-ac83-5f10fa2deeb9",
+          "action": "get_refund_status",
+          "inputActionParameters": {
+            "requestBody": {
+              "sessionInfo": {
+                "parameters": {
+                  "order_id": "ORD1008"
+                }
+              }
+            }
+          },
+          "outputActionParameters": {
+            "200": {
+              "fulfillment_response": {
+                "messages": [ {
+                
+                } ]
+              },
+              "sessionInfo": {
+                "parameters": {
+                  "refund_amount": "200",
+                  "refund_status": "PROCESSING_RETURN_AND_REFUND"
+                }
+              }
+            }
+          }
+        }
+      }
+    } ]
+  } ],
+  "createTime": {
+    "seconds": 1771506857,
+    "nanos": 506654000
+  },
+  "testConfig": {
+    "startPlaybook": "projects/groovy-shore-484408-c5/locations/global/agents/2426eaca-5b12-482f-87fe-d9486c48d494/playbooks/b58a5d6e-18c2-4f1a-91de-65e6368fa083/versions/0",
+    "textSession": {
+    
+    }
+  },
+  "languageCode": "en"
+}

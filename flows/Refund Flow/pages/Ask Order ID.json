@@ -1,0 +1,32 @@
+{
+  "name": "06c8d903-43f7-403d-815c-ac74b8615931",
+  "displayName": "Ask Order ID",
+  "form": {
+    "parameters": [ {
+      "displayName": "order_id",
+      "required": true,
+      "entityType": "@sys.any",
+      "fillBehavior": {
+        "initialPromptFulfillment": {
+        
+        }
+      }
+    } ]
+  },
+  "entryFulfillment": {
+    "messages": [ {
+      "text": {
+        "text": [ "Please provide your order ID to check refund status" ]
+      },
+      "languageCode": "en"
+    } ]
+  },
+  "transitionRoutes": [ {
+    "condition": "$session.params.order_id != null",
+    "triggerFulfillment": {
+    
+    },
+    "targetPage": "Fetch Refund Status",
+    "name": "df4fdeab-5aaa-44aa-b6e2-774f60552a62"
+  } ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "c741dcfe-0ee8-44a9-9df6-c7999e0a1fb5",
+  "displayName": "Fallback Checker Page",
+  "form": {
+  
+  },
+  "transitionRoutes": [ {
+    "condition": "$session.params.fallback_count \u003c 3",
+    "triggerFulfillment": {
+    
+    },
+    "name": "8eb67d3b-a30f-41d4-9e75-5f17d18083b3"
+  }, {
+    "condition": "$session.params.fallback_count \u003e= 3",
+    "triggerFulfillment": {
+    
+    },
+    "name": "1504a537-a135-4427-a471-58a9e9ad30c8"
+  } ]
+}

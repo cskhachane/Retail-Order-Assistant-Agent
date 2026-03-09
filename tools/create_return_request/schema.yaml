@@ -1,0 +1,64 @@
+openapi: 3.0.0
+info:
+  title: Retail Return Order API
+  description: API to create a return request and update order status in BigQuery.
+  version: 1.0.0
+
+servers:
+  - url: https://create-return-order-504822835633.us-central1.run.app
+    description: Cloud Function / Cloud Run endpoint
+
+paths:
+  /create_return_order:
+    post:
+      summary: Create return order
+      description: Updates order with return reason, sets status to PROCESSING_RETURN_AND_REFUND, and schedules pickup.
+      operationId: create_return_order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                sessionInfo:
+                  type: object
+                  properties:
+                    parameters:
+                      type: object
+                      properties:
+                        order_id:
+                          type: string
+                          example: "ORD1001"
+                        return_reason:
+                          type: string
+                          example: "Damaged"
+      responses:
+        "200":
+          description: Successful response with pickup date and refund timeline
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  fulfillment_response:
+                    type: object
+                    properties:
+                      messages:
+                        type: array
+                        items:
+                          type: object
+                  sessionInfo:
+                    type: object
+                    properties:
+                      parameters:
+                        type: object
+                        properties:
+                          pickup_date:
+                            type: string
+                            example: "2026-02-20"
+                          refund_days:
+                            type: string
+                            example: "3-5 business days"
+        "400":
+          description: Invalid request (missing order_id or return_reason)

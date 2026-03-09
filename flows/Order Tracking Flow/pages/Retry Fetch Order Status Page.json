@@ -1,0 +1,41 @@
+{
+  "name": "5de4ba47-f445-44f3-88aa-d9e4be3994bd",
+  "displayName": "Retry Fetch Order Status Page",
+  "form": {
+  
+  },
+  "entryFulfillment": {
+    "webhook": "get_order_status",
+    "tag": "retrygetorderstatus"
+  },
+  "transitionRoutes": [ {
+    "condition": "true",
+    "triggerFulfillment": {
+    
+    },
+    "targetPage": "Decision Page",
+    "name": "cd334644-f1c1-4b3e-a135-de93f38bc54c"
+  } ],
+  "eventHandlers": [ {
+    "targetPage": "END_FLOW_WITH_HUMAN_ESCALATION",
+    "event": "webhook.error",
+    "triggerFulfillment": {
+    
+    },
+    "name": "5232f745-75f8-4479-a125-8f100b62f8fe"
+  }, {
+    "targetPage": "END_FLOW_WITH_HUMAN_ESCALATION",
+    "event": "webhook.error.bad-request",
+    "triggerFulfillment": {
+    
+    },
+    "name": "439dcbe7-4190-4269-a264-1d3caeaf9b94"
+  }, {
+    "targetPage": "END_FLOW_WITH_HUMAN_ESCALATION",
+    "event": "webhook.error.unavailable",
+    "triggerFulfillment": {
+    
+    },
+    "name": "a814dc0f-72e0-467d-b8d1-29013741db45"
+  } ]
+}

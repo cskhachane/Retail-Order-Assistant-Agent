@@ -1,0 +1,46 @@
+{
+  "name": "7925f320-f472-490a-82e4-7e27493dd015",
+  "displayName": "Fetch Refund Status",
+  "form": {
+  
+  },
+  "entryFulfillment": {
+    "messages": [ {
+      "text": {
+        "text": [ "Refund Status: $session.params.refund_status\nAmount: ₹$session.params.refund_amount\n\nLet me know if you want to speak to a support agent." ]
+      },
+      "languageCode": "en"
+    } ],
+    "webhook": "get_refund_status",
+    "tag": "getrefundstatus"
+  },
+  "transitionRoutes": [ {
+    "intent": "live.agent",
+    "triggerFulfillment": {
+      "messages": [ {
+        "text": {
+          "text": [ "Connecting you to a support agent now" ]
+        },
+        "languageCode": "en"
+      } ],
+      "webhook": "handoff_to_agent",
+      "tag": "handofftoagent"
+    },
+    "targetPage": "End Session",
+    "name": "7428e412-f400-4791-aecc-83bb8ca6f27f"
+  }, {
+    "condition": "$session.params.refund_status = \"REFUND_FAILED\"",
+    "triggerFulfillment": {
+      "messages": [ {
+        "text": {
+          "text": [ "Your refund seems to have an issue.\nConnecting you to a support agent now" ]
+        },
+        "languageCode": "en"
+      } ],
+      "webhook": "handoff_to_agent",
+      "tag": "handoff"
+    },
+    "targetPage": "End Session",
+    "name": "829a1dfc-14ca-427a-869a-4884dde3f9e2"
+  } ]
+}

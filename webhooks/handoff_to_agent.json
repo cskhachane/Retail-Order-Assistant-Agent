@@ -1,0 +1,12 @@
+{
+  "name": "b4e75c2a-ff62-4292-9ebc-b00f3ecd4c59",
+  "displayName": "handoff_to_agent",
+  "genericWebService": {
+    "uri": "https://handoff-to-agent-504822835633.us-central1.run.app",
+    "webhookType": "STANDARD",
+    "serviceAgentAuth": "ID_TOKEN"
+  },
+  "timeout": {
+    "seconds": 5
+  }
+}

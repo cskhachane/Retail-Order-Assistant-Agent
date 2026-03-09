@@ -1,0 +1,12 @@
+{
+  "name": "b44f8b67-d1b9-47b1-9791-5c0716577f2f",
+  "displayName": "get_order_status",
+  "genericWebService": {
+    "uri": "https://get-order-status-504822835633.us-central1.run.app",
+    "webhookType": "STANDARD",
+    "serviceAgentAuth": "ID_TOKEN"
+  },
+  "timeout": {
+    "seconds": 5
+  }
+}

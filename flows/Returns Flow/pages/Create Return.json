@@ -1,0 +1,34 @@
+{
+  "name": "7b4c8d8b-d35f-4af1-92d2-fb9a8049032b",
+  "displayName": "Create Return",
+  "form": {
+    "parameters": [ {
+      "displayName": "return_reason",
+      "required": true,
+      "entityType": "@sys.any",
+      "fillBehavior": {
+        "initialPromptFulfillment": {
+        
+        }
+      }
+    } ]
+  },
+  "entryFulfillment": {
+    "messages": [ {
+      "text": {
+        "text": [ "✅ Return scheduled!\n📅 Pickup: $session.params.pickup_date\n💳 Refund in: $session.params.refund_days days", "Would you like to check refund status later?" ]
+      },
+      "languageCode": "en"
+    } ],
+    "webhook": "create_return",
+    "tag": "createreturn"
+  },
+  "transitionRoutes": [ {
+    "condition": "$session.params.pickup_date != null",
+    "triggerFulfillment": {
+    
+    },
+    "targetPage": "Decision Page",
+    "name": "0adafedb-0df5-47ab-aa69-22c99a1bb015"
+  } ]
+}

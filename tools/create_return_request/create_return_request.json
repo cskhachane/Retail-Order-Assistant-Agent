@@ -1,0 +1,8 @@
+{
+  "name": "238186ce-1217-4b8c-8554-4509f7892c8b",
+  "displayName": "create_return_request",
+  "openApiSpec": {
+    "ignoreUnknownFields": true
+  },
+  "toolType": "CUSTOMIZED_TOOL"
+}

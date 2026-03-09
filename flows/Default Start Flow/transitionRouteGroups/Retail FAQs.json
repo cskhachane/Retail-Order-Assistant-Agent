@@ -1,0 +1,60 @@
+{
+  "name": "6eebfa8f-9280-4de3-a855-10843ee863fb",
+  "displayName": "Retail FAQs",
+  "transitionRoutes": [ {
+    "intent": "faq.delivery.timeline",
+    "triggerFulfillment": {
+      "messages": [ {
+        "text": {
+          "text": [ "Standard delivery takes 3–5 business days.\nExpress delivery (if available) takes 1–2 business days." ]
+        },
+        "languageCode": "en"
+      } ]
+    },
+    "name": "aede47d0-3189-41cd-9cae-d906f78f553d"
+  }, {
+    "intent": "faq.return.policy",
+    "triggerFulfillment": {
+      "messages": [ {
+        "text": {
+          "text": [ "You can return eligible items within 7 days of delivery.\nItems must be unused and in original packaging. Some categories may have exclusions." ]
+        },
+        "languageCode": "en"
+      } ]
+    },
+    "name": "6a3e4912-ca7d-4c0e-b331-fdbc64e2b60a"
+  }, {
+    "intent": "faq.refund.timeline",
+    "triggerFulfillment": {
+      "messages": [ {
+        "text": {
+          "text": [ "Refunds are processed within 3–5 business days after the return pickup is completed.\nThe amount will be credited back to your original payment method." ]
+        },
+        "languageCode": "en"
+      } ]
+    },
+    "name": "049ce923-95cc-49dc-b2af-193f50ec6248"
+  }, {
+    "intent": "faq.delivery.charges",
+    "triggerFulfillment": {
+      "messages": [ {
+        "text": {
+          "text": [ "Standard delivery is free on orders above ₹499.\nOrders below ₹499 may have a small delivery fee depending on your location." ]
+        },
+        "languageCode": "en"
+      } ]
+    },
+    "name": "dd3adfdf-a741-4904-8ef9-e995f0b9ec11"
+  }, {
+    "intent": "faq.warranty",
+    "triggerFulfillment": {
+      "messages": [ {
+        "text": {
+          "text": [ "Most products come with a manufacturer warranty of 6 to 12 months, depending on the brand and category.\n\nTo claim warranty, you’ll need the invoice and warranty card (if provided).\nFor exact warranty details, please check the product page or your order invoice." ]
+        },
+        "languageCode": "en"
+      } ]
+    },
+    "name": "5f1ffe1f-b095-4b96-a74f-2bbc1368cbd8"
+  } ]
+}

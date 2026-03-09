@@ -1,0 +1,10 @@
+{
+  "name": "0e1cb55b-fb30-49b2-9823-c79e4e564228",
+  "displayName": "provide.order_id",
+  "parameters": [ {
+    "id": "order_id",
+    "entityType": "@sys.any"
+  } ],
+  "priority": 500000,
+  "numTrainingPhrases": 6
+}

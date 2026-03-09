@@ -1,0 +1,46 @@
+{
+  "name": "c50dd86d-3a4c-406c-99a5-b2f82b3d8843",
+  "displayName": "Track Order Playbook",
+  "goal": "Accurately provide the customer’s latest order status and delivery ETA by collecting the order ID if missing and calling the order status tool. If the order cannot be found or the tool fails, escalate to a human agent. Offer next best actions (such as initiating a return) after presenting the status.",
+  "outputParameterDefinitions": [ {
+    "name": "order_id",
+    "description": "Order id for a order",
+    "typeSchema": {
+      "inlineSchema": {
+        "type": "STRING"
+      }
+    },
+    "parameterType": {
+      "name": "order_id",
+      "openapiJsonSchema": {
+        "type": "string"
+      }
+    }
+  } ],
+  "tokenCount": 496,
+  "referencedPlaybooks": [ "Track Order Playbook", "Check Refund Status Playbook", "Create Return Request Playbook" ],
+  "referencedTools": [ "get_order_status", "handoff_to_agent" ],
+  "instruction": {
+    "steps": [ {
+      "text": "If the order_id is missing, ask the user for their order ID starting with \"ORD\" and wait for a value."
+    }, {
+      "text": "If you fail to understand user intent or user providing random order ids, ask for clarification or order id again. After 2 failed clarification, offer to connect to a human agent."
+    }, {
+      "text": "Call ${TOOL:get_order_status} with the order_id."
+    }, {
+      "text": "If the tool indicates the order was not found, call ${TOOL:handoff_to_agent} with issue_type = \"order_not_found\" and inform the user that a support agent is being connected."
+    }, {
+      "text": "Otherwise, present the order status and delivery ETA to the user. Don't give ETA to cancelled and delivered status orders."
+    }, {
+      "text": "If the order status is delivered or cancelled, ask user if he wants to check order status for any other order_id. If yes, then route back to ${PLAYBOOK:Track Order Playbook}. If no, thank the user, say goodbye, and let them know you are here if they need any other help."
+    }, {
+      "text": "If the order status is already in processing return or refund, ask user if he wants to check refund status for same order_id. If yes, then route to ${PLAYBOOK:Check Refund Status Playbook}."
+    }, {
+      "text": "Otherwise, Ask the user if they would like to return or cancel the item, if user confirms, then go to ${PLAYBOOK:Create Return Request Playbook}."
+    } ]
+  },
+  "playbookType": "ROUTINE",
+  "codeBlock": {
+  
+  }
+}

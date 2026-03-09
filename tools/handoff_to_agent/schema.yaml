@@ -1,0 +1,59 @@
+openapi: 3.0.0
+info:
+  title: Live Agent Handoff API
+  description: Initiates a live agent handoff for unresolved retail issues.
+  version: 1.0.0
+
+servers:
+  - url: https://handoff-to-agent-504822835633.us-central1.run.app
+    description: Cloud Function / Cloud Run endpoint
+
+paths:
+  /handoff_to_agent:
+    post:
+      summary: Handoff to live agent
+      description: Initiates a live agent handoff and returns a reference ID.
+      operationId: handoff_to_agent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                sessionInfo:
+                  type: object
+                  properties:
+                    parameters:
+                      type: object
+                      properties:
+                        order_id:
+                          type: string
+                          example: "ORD1001"
+                        issue_type:
+                          type: string
+                          example: "refund_failed"
+      responses:
+        "200":
+          description: Handoff initiated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  fulfillment_response:
+                    type: object
+                  sessionInfo:
+                    type: object
+                    properties:
+                      parameters:
+                        type: object
+                        properties:
+                          handoff_status:
+                            type: string
+                            example: "INITIATED"
+                          handoff_reference:
+                            type: string
+                            example: "HANDOFF-20260218123000"
+        "400":
+          description: Invalid request

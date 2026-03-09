@@ -1,0 +1,30 @@
+{
+  "name": "ee45b4ac-8604-4338-94da-f2089aa82159",
+  "displayName": "Decision Page",
+  "form": {
+  
+  },
+  "entryFulfillment": {
+    "messages": [ {
+      "text": {
+        "text": [ "Do you want to check status for any other order?" ]
+      },
+      "languageCode": "en"
+    } ]
+  },
+  "transitionRoutes": [ {
+    "intent": "confirm.no",
+    "triggerFulfillment": {
+    
+    },
+    "targetPage": "End Session",
+    "name": "dd7e6e6f-5f08-48b9-860b-49269b2a6bf8"
+  }, {
+    "intent": "confirm.yes",
+    "triggerFulfillment": {
+    
+    },
+    "targetFlow": "Order Tracking Flow",
+    "name": "0dfa6117-7309-42dc-a941-481508032371"
+  } ]
+}
